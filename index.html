@@ -113,7 +113,7 @@ section{padding:62px 0 0}
 .t-flat{color:var(--ink3);border-color:var(--line);background:#f7f5f0}
 
 /* ---------- filters ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
 .filters button{
   font-family:inherit;font-size:12.5px;letter-spacing:.04em;
   background:transparent;border:1px solid var(--line);color:var(--ink2);
@@ -246,7 +246,14 @@ table.thr td{padding:11px 14px;border-bottom:1px solid var(--line2);color:var(--
 table.thr td b{color:var(--ink);font-weight:500}
 table.thr .mono{color:var(--ink);white-space:nowrap}
 
-footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
+.tagx{display:inline-block;font-size:10.5px;letter-spacing:.08em;padding:1px 7px;margin-right:7px;border:1px solid;font-weight:700;vertical-align:1px}
+.tagx-crit{color:#fff;background:var(--red);border-color:var(--red)}
+.tagx-imp{color:var(--red);background:var(--red-soft);border-color:#e2bcb8}
+table.imp tr.key{background:#fdf8f1}
+table.imp tr.key .num{color:var(--red);font-size:14.5px}
+.endnote{margin-top:54px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}
+.endnote .enrow{font-size:12px;color:var(--ink3);line-height:1.85}
+.endnote b{display:inline-block;color:var(--ink2);margin-right:8px;font-weight:500;letter-spacing:.06em}footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
 .footmeta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:11.5px;color:var(--ink3);letter-spacing:.04em;line-height:1.7}
 .footslogan{
   text-align:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line2);
@@ -346,8 +353,8 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
     <a href="#s1">结论</a>
     <a href="#s2">报价看板</a>
     <a href="#s3">材料拆解</a>
-    <a href="#s4">趋势</a>
-    <a href="#s5">传导测算</a>
+    <a href="#s4">传导测算</a>
+    <a href="#s5">趋势</a>
     <a href="#s6">跟踪节奏</a>
     <button class="print" onclick="window.print()" title="打印 / 存为 PDF" aria-label="打印或存为 PDF">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -380,9 +387,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
       <div class="cell"><span class="k">同比最大跌幅</span><span class="v">−38.5%</span><span class="u">白术 · 草本贴配方</span></div>
     </div>
 
-    <div class="notebox">
-      <b>价格口径｜</b>「公开基准价」取自生意社、SMM、TrendForce、中药材天地网等公开指数，可追溯；标「待询价 · 预估 X」的为按当前市场行情推算的量级区间，用于判断成本占比与议价空间，<b>不构成采购依据，需以供应商报价替换</b>。所有价格为含税参考价，不含运费、账期与牌号溢价。
-    </div>
+    
   </header>
 
   <!-- ===== 01 ===== -->
@@ -392,8 +397,6 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
       <h2 class="serif">本期六条结论</h2>
       <span class="en">Key Findings</span>
     </div>
-    <p class="lead">按对毛利的影响排序，不按涨跌幅排序。每条都落到「哪条产品线、哪个环节、要不要现在动作」。</p>
-
     <div class="findings">
       <div class="finding">
         <span class="idx">01</span>
@@ -447,8 +450,6 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
       <h2 class="serif">实时报价看板</h2>
       <span class="en">Price Board</span>
     </div>
-    <p class="lead">统一口径：人民币含税参考价 / 主产地 / 起订量 / 厂商类型 / 数据状态。带「价格位置」的可判断是不是锁价窗口；「待询价 · 预估」为量级推算，供成本结构判断，需以报价替换。</p>
-
     <div class="filters" id="filters">
       <button class="on" data-cat="all">全部 56 项</button>
       <button data-cat="plastic">塑料 · 金属 · 结构</button>
@@ -1119,8 +1120,6 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
       <h2 class="serif">七条产品线的物料拆解</h2>
       <span class="en">BOM Breakdown</span>
     </div>
-    <p class="lead">材料来自现行物料清单与产品规格，占比为物料成本结构估算，用于判断「哪一项值得花时间谈」。同一物料在多条产品线重复出现，是合并议价的基础。</p>
-
     <div class="prodgrid">
 
       <div class="prod">
@@ -1319,66 +1318,10 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
     </div>
   </section>
 
-  <!-- ===== 04 ===== -->
+  <!-- ===== 04 价格传导测算 ===== -->
   <section id="s4">
     <div class="sechead">
       <span class="no">04</span>
-      <h2 class="serif">趋势与位置</h2>
-      <span class="en">Trend &amp; Position</span>
-    </div>
-    <p class="lead">价格本身不构成判断，位置才构成判断。左图看碳酸锂的下行斜率，右图看同比涨跌的真实分布——涨的和跌的落在完全不同的产品线上。</p>
-
-    <div class="chartgrid">
-      <div class="chartbox">
-        <h3>电池级碳酸锂 · 近 30 日</h3>
-        <div class="sub">元/吨 ｜ 月初 93,000 → 11/30 85,500，累计 −8.1%，跌破一年低点</div>
-        <svg class="spark" viewBox="0 0 560 150" preserveAspectRatio="none" aria-label="碳酸锂价格走势">
-          <defs>
-            <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#9c5628" stop-opacity=".22"></stop>
-              <stop offset="100%" stop-color="#9c5628" stop-opacity="0"></stop>
-            </linearGradient>
-          </defs>
-          <line class="gl" x1="0" y1="20" x2="560" y2="20"></line>
-          <line class="gl" x1="0" y1="70" x2="560" y2="70"></line>
-          <line class="gl" x1="0" y1="120" x2="560" y2="120"></line>
-          <text x="2" y="15">94,000</text>
-          <text x="2" y="65">89,500</text>
-          <text x="2" y="115">85,000</text>
-          <path class="ar" d="M30,28 L110,46 L150,34 L220,35 L270,40 L320,52 L390,68 L470,82 L530,81 L530,150 L30,150 Z"></path>
-          <polyline class="ln" points="30,28 110,46 150,34 220,35 270,40 320,52 390,68 470,82 530,81"></polyline>
-          <circle class="pt" cx="30" cy="28" r="3.5"></circle>
-          <circle class="pt" cx="470" cy="82" r="3.5"></circle>
-          <circle class="pt" cx="530" cy="81" r="3.5"></circle>
-          <text x="468" y="98">85,000</text>
-          <text x="502" y="75">85,500</text>
-          <text x="22" y="145">11/01</text>
-          <text x="300" y="145">11/19</text>
-          <text x="510" y="145">11/30</text>
-        </svg>
-        <div class="pdnote" style="margin-top:10px">判读：单边下行、无反弹。<b>此时谈量优于谈价</b>，长协宜按月均价挂钩，保留继续下行的收益。</div>
-      </div>
-
-      <div class="chartbox">
-        <h3>同比涨跌 · 有公开同比口径的品种</h3>
-        <div class="sub">%（同比去年同期，2026-11-30）</div>
-        <div class="hbars">
-          <div class="hbar"><span class="lb">涤纶短纤</span><span class="track"><i style="left:70%;width:30%;background:#ad372c"></i></span><span class="vv" style="color:#ad372c">+35.4</span></div>
-          <div class="hbar"><span class="lb">涤纶 POY</span><span class="track"><i style="left:71%;width:29%;background:#ad372c"></i></span><span class="vv" style="color:#ad372c">+28.8</span></div>
-          <div class="hbar"><span class="lb">红花</span><span class="track"><i style="left:47%;width:3%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−5.3</span></div>
-          <div class="hbar"><span class="lb">艾叶</span><span class="track"><i style="left:39%;width:11%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−10.5</span></div>
-          <div class="hbar"><span class="lb">当归</span><span class="track"><i style="left:12%;width:38%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−37.7</span></div>
-          <div class="hbar"><span class="lb">白术</span><span class="track"><i style="left:12%;width:38%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−38.5</span></div>
-        </div>
-        <div class="pdnote" style="margin-top:16px">判读：涨在<b>纺织链</b>（草本贴基材、面膜布、覆膜），跌在<b>中药材</b>（草本贴配方）。同一条产品线上，包材在涨、药材在跌，净影响需按用量加权后才是结论。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 05 价格传导测算 ===== -->
-  <section id="s5">
-    <div class="sechead">
-      <span class="no">05</span>
       <h2 class="serif">价格传导测算：涨跌到底值多少钱</h2>
       <span class="en">Cost Pass-through</span>
     </div>
@@ -1429,14 +1372,14 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td>36 颗 / 条</td>
             <td>单颗 ±0.10 元</td>
             <td class="num">±3.60 元/条</td>
-            <td><b>决定性</b>。等于铜价影响的 700 倍，谈判第一优先</td>
+            <td><span class="tagx tagx-crit">决定性</span>。等于铜价影响的 700 倍，谈判第一优先</td>
           </tr>
           <tr class="key">
             <td><b>电芯 2500 mAh</b></td>
             <td>1 只 / 条</td>
             <td>−10%</td>
             <td class="num neg">−0.74 元/条</td>
-            <td><b>重要</b>。传导滞后 1–2 个月，现在锁价锁的是两个月后的成本</td>
+            <td><span class="tagx tagx-imp">重要</span>。传导滞后 1–2 个月，现在锁价锁的是两个月后的成本</td>
           </tr>
           <tr>
             <td><b>ABS 主机壳 + PU 面层</b></td>
@@ -1464,14 +1407,14 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td>1 套 / 支</td>
             <td>包材 +10%</td>
             <td class="num">本线成本 +4%–7%</td>
-            <td><b>决定性</b>。凝胶 60%、喷雾 70%、次抛 54% 的物料成本在包材上</td>
+            <td><span class="tagx tagx-crit">决定性</span>。凝胶 60%、喷雾 70%、次抛 54% 的物料成本在包材上</td>
           </tr>
           <tr class="key">
             <td><b>胜肽 / DNA 钠</b></td>
             <td>微量 / 支</td>
             <td>原料 +10%</td>
             <td class="num">本线成本 +3.4%</td>
-            <td><b>重要</b>。次抛是唯一活性物占比超包材的品类，报价直接决定毛利</td>
+            <td><span class="tagx tagx-imp">重要</span>。次抛是唯一活性物占比超包材的品类，报价直接决定毛利</td>
           </tr>
           <tr>
             <td><b>PCB / 电阻 / 电容</b></td>
@@ -1524,6 +1467,62 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
         <li><div class="t">芯片与被动元件<span>国产替代与合并采购</span></div><span class="m">±0.15–0.35 元 / 台</span></li>
         <li><div class="t">大宗原料（铜/塑料/涤纶）<span>只看位置，不做日常跟踪</span></div><span class="m">＜0.05 元 / 件</span></li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ===== 05 趋势 ===== -->
+  <section id="s5">
+    <div class="sechead">
+      <span class="no">05</span>
+      <h2 class="serif">趋势与位置</h2>
+      <span class="en">Trend &amp; Position</span>
+    </div>
+    <p class="lead">价格本身不构成判断，位置才构成判断。左图看碳酸锂的下行斜率，右图看同比涨跌的真实分布——涨的和跌的落在完全不同的产品线上。</p>
+
+    <div class="chartgrid">
+      <div class="chartbox">
+        <h3>电池级碳酸锂 · 近 30 日</h3>
+        <div class="sub">元/吨 ｜ 月初 93,000 → 11/30 85,500，累计 −8.1%，跌破一年低点</div>
+        <svg class="spark" viewBox="0 0 560 150" preserveAspectRatio="none" aria-label="碳酸锂价格走势">
+          <defs>
+            <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9c5628" stop-opacity=".22"></stop>
+              <stop offset="100%" stop-color="#9c5628" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <line class="gl" x1="0" y1="20" x2="560" y2="20"></line>
+          <line class="gl" x1="0" y1="70" x2="560" y2="70"></line>
+          <line class="gl" x1="0" y1="120" x2="560" y2="120"></line>
+          <text x="2" y="15">94,000</text>
+          <text x="2" y="65">89,500</text>
+          <text x="2" y="115">85,000</text>
+          <path class="ar" d="M30,28 L110,46 L150,34 L220,35 L270,40 L320,52 L390,68 L470,82 L530,81 L530,150 L30,150 Z"></path>
+          <polyline class="ln" points="30,28 110,46 150,34 220,35 270,40 320,52 390,68 470,82 530,81"></polyline>
+          <circle class="pt" cx="30" cy="28" r="3.5"></circle>
+          <circle class="pt" cx="470" cy="82" r="3.5"></circle>
+          <circle class="pt" cx="530" cy="81" r="3.5"></circle>
+          <text x="468" y="98">85,000</text>
+          <text x="502" y="75">85,500</text>
+          <text x="22" y="145">11/01</text>
+          <text x="300" y="145">11/19</text>
+          <text x="510" y="145">11/30</text>
+        </svg>
+        <div class="pdnote" style="margin-top:10px">判读：单边下行、无反弹。<b>此时谈量优于谈价</b>，长协宜按月均价挂钩，保留继续下行的收益。</div>
+      </div>
+
+      <div class="chartbox">
+        <h3>同比涨跌 · 有公开同比口径的品种</h3>
+        <div class="sub">%（同比去年同期，2026-11-30）</div>
+        <div class="hbars">
+          <div class="hbar"><span class="lb">涤纶短纤</span><span class="track"><i style="left:70%;width:30%;background:#ad372c"></i></span><span class="vv" style="color:#ad372c">+35.4</span></div>
+          <div class="hbar"><span class="lb">涤纶 POY</span><span class="track"><i style="left:71%;width:29%;background:#ad372c"></i></span><span class="vv" style="color:#ad372c">+28.8</span></div>
+          <div class="hbar"><span class="lb">红花</span><span class="track"><i style="left:47%;width:3%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−5.3</span></div>
+          <div class="hbar"><span class="lb">艾叶</span><span class="track"><i style="left:39%;width:11%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−10.5</span></div>
+          <div class="hbar"><span class="lb">当归</span><span class="track"><i style="left:12%;width:38%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−37.7</span></div>
+          <div class="hbar"><span class="lb">白术</span><span class="track"><i style="left:12%;width:38%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−38.5</span></div>
+        </div>
+        <div class="pdnote" style="margin-top:16px">判读：涨在<b>纺织链</b>（草本贴基材、面膜布、覆膜），跌在<b>中药材</b>（草本贴配方）。同一条产品线上，包材在涨、药材在跌，净影响需按用量加权后才是结论。</div>
+      </div>
     </div>
   </section>
 
@@ -1594,6 +1593,10 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 44px}
     </table>
   </section>
 
+  <div class="endnote">
+    <div class="enrow"><b>价格口径</b>「公开基准价」取自生意社、SMM、TrendForce、中药材天地网等公开指数，可追溯；标「待询价 · 预估 X」的为按当前市场行情推算的量级区间，用于判断成本占比与议价空间，不构成采购依据，需以供应商报价替换。所有价格为含税参考价，不含运费、账期与牌号溢价。</div>
+    <div class="enrow"><b>看板口径</b>人民币含税参考价 / 主产地 / 起订量 / 厂商类型 / 数据状态。带「价格位置」的可判断是不是锁价窗口；「待询价 · 预估」为量级推算，供成本结构判断，需以报价替换。价格位置＝现价在近 30 日或近一年区间中的相对高低；预估＝量级推算，非报价。</div>
+  </div>
   <footer>
     <div class="footmeta">
       <span>原材料实时价格分析 · 第 01 期 · 2026-11-30</span>
