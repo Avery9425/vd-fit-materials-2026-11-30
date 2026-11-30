@@ -123,7 +123,7 @@ section{padding:62px 0 0}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* ---------- table ---------- */
-.tablewrap{border:1px solid var(--line);background:var(--card);overflow-x:auto}
+.tablewrap{border:1px solid var(--line);background:var(--card)}
 table.main{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1080px}
 table.main thead th{
   position:sticky;top:52px;z-index:5;background:#f4f1ea;color:var(--ink2);font-weight:500;
@@ -261,7 +261,10 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
 }
 
 /* ---------- responsive ---------- */
-@media (max-width:960px){
+@media (max-width:1139px){
+  .tablewrap{overflow-x:auto}
+  table.main thead th{position:static}
+}@media (max-width:960px){
   .prodgrid{grid-template-columns:1fr}
   .chartgrid{grid-template-columns:1fr}
   .analysis{grid-template-columns:1fr}
