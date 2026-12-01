@@ -466,7 +466,7 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
         <span class="idx">03</span>
         <div>
           <h3>铜的落点是「软板 / 发热片」这一行<span class="tag t-down">7.92 元 / 14.0%</span></h3>
-          <p>BOM 的 A 列原文写的是「<b>软板/发热片</b>」，7.92 元一条，铜箔在这里；另一处是「金属扣、螺丝（锌合金/铜）」2+6 pcs 合计 0.11 元。<b>附件没有铜箔克重，也没有按公斤计价的铜料行</b>，所以铜价折不成单条金额——要算只能请供应商拆料。</p>
+          <p>BOM 的 A 列原文写的是「<b>软板/发热片</b>」，7.92 元一条，铜箔在这里；另一处是「金属扣、螺丝（锌合金/铜）」2+6 pcs 合计 0.11 元。铜料其实很轻：<b>每片铜箔 ≤0.1g、整片 0.23g</b>，一条按 4 片（1 片软板 + 3 片发热模组）计 ≤0.4g，按 96,825 元/吨折下来 <b>≤0.04 元</b>，占 56.51 的 0.07%。<b>7.92 元买的是 PI 基材、NTC 与加工，不是铜。</b></p>
         </div>
       </div>
       <div class="finding">
@@ -519,7 +519,7 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
         <tbody>
           <tr class="cat"><td colspan="6">金属与电池</td></tr>
           <tr>
-            <td><span class="name"><span class="kstar">★</span>电解铜 1#</span><span class="spec">发热片铜箔线路 / 端子线材 / 灯板走线</span></td>
+            <td><span class="name"><span class="kstar">★</span>电解铜 1#</span><span class="spec">发热片铜箔 ≤0.1g/片 · 整条 ≤0.4g ≈ 0.04 元 · 端子线材 / 灯板走线</span></td>
             <td><span class="price">96,825<span class="unit">元/吨</span></span><span class="sub2">长江 97,340 · 广东 96,035</span></td>
             <td class="chg flat">11-30</td>
             <td class="chg down">−11.9%<span>月内，11-03 为 109,889</span></td>
@@ -720,9 +720,9 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
         <div class="lv"><b><em>01 / HEATER</em>软板 / 发热片</b><span>+ 发热模组 3 片</span></div>
         <div class="body">
           <p>BOM 里「<b>软板/发热片</b>」是 1 PCS、<b>7.92 元</b>，占整条 14.0%，铜箔就在这一行；另「发热模组」3 片 × 0.22 元 = <b>0.66 元</b>。两行合计 8.58 元、占 15.2%。</p>
-          <p>附件只给到整件单价，<b>没有铜箔克重、没有按公斤的铜料行</b>。所以铜价目前只能当外部参照：上期所沪铜 2612 结算 94,710 元/吨（12-01），SMM 1# 现货 96,825 元/吨（11-30）。</p>
+          <p>铜料按克重折算：<b>每片铜箔 ≤0.1g、整片 0.23g</b>，一条 4 片 ≤0.4g；SMM 1# 现货 96,825 元/吨（11-30）即 0.0968 元/g，<b>铜料 ≤0.04 元</b>，占 8.58 元组件的 0.4%、占单条 0.07%。铜价 ±10% 只动 <b>±0.004 元</b>，翻倍也只多 0.04 元。这 8.58 元里是 PI 基材、NTC3950、焊盘点胶与贴合工时。</p>
         </div>
-        <div class="side"><b>单条成本</b><span class="big">8.58 元</span>占 15.2%<br><b>谈价抓手</b>请供应商按铜箔克重拆料，再谈月度联动</div>
+        <div class="side"><b>组件成本</b><span class="big">8.58 元</span>占 15.2%<br><b>其中铜料</b>≤0.04 元 · 0.07%<br><b>谈价抓手</b>谈 PI 基材与 NTC 料号，铜价不构成理由</div>
       </div>
       <div class="tier">
         <div class="lv"><b><em>02 / LEATHER</em>PU 系</b><span>主腰带 + 灵动带 + 潜水料</span></div>
@@ -765,7 +765,7 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
             <td class="src">最大单项；上游涤纶短纤同比 +36.5%</td>
           </tr>
           <tr>
-            <td><span class="name"><span class="kstar">★</span>软板 / 发热片</span><span class="spec">铜箔 + PI 基材 · NTC3950/100k±1% 耐 150℃（BOM 原文「软板/发热片」）</span></td>
+            <td><span class="name"><span class="kstar">★</span>软板 / 发热片</span><span class="spec">铜箔 ≤0.1g/片（整片 0.23g）+ PI 基材 · NTC3950/100k±1% 耐 150℃</span></td>
             <td>1 PCS</td>
             <td class="mono">7.92</td>
             <td><span class="price">7.92</span></td>
@@ -957,9 +957,9 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
       <tbody>
         <tr class="key">
           <td><b>铜</b></td>
-          <td>无按公斤计价的铜料行。铜箔含在「软板/发热片」<b>7.92 元/条</b>内，未拆价；「金属扣、螺丝（锌合金/铜）」2+6 pcs 合计 <b>0.11 元</b></td>
+          <td>铜箔含在「软板/发热片」<b>7.92 元/条</b>内，未拆价；按 <b>≤0.1g/片、整条 4 片</b>折铜料 <b>≤0.04 元</b>；「金属扣、螺丝（锌合金/铜）」2+6 pcs 合计 <b>0.11 元</b></td>
           <td>上期所沪铜 2612 结算 <b>94,710 元/吨</b>（12-01）<br>SMM 1# 电解铜 <b>96,825 元/吨</b>（11-30 现货）</td>
-          <td>附件只给整件单价，没有铜箔克重，也没有铜料单价；吨价无法折成单条金额。</td>
+          <td>能折算，但要先接受两件事：一是铜料只占组件 0.4%，二是吨价是原料价，7.92 元主要是 PI 基材、NTC 与加工，铜价涨跌折不到这几项上。</td>
         </tr>
         <tr>
           <td><b>电池</b></td>
@@ -1042,8 +1042,8 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
           <td><b>软板 / 发热片</b></td>
           <td class="num">8.58 元</td>
           <td>沪铜 2612 结算 94,710<br>SMM 现货 96,825（11-30）</td>
-          <td class="num">未拆料<br><span>无法折算</span></td>
-          <td>铜箔含在 7.92 元整件里，附件没有克重。要算单条铜成本，须请供应商按铜箔重量拆价。</td>
+          <td class="num">铜 ±10%<br><span>±0.004 元</span></td>
+          <td>铜箔 ≤0.1g/片、整条 4 片 ≤0.4g，按 96,825 元/吨折铜料 ≤0.04 元，占 8.58 元组件的 0.4%。铜价翻倍也只多 0.04 元，谈价要谈 PI 基材与 NTC，不是铜。</td>
         </tr>
         <tr>
           <td><b>彩盒</b></td>
@@ -1065,8 +1065,8 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
     </div>
     <div class="analysis">
       <div class="acard">
-        <h4>金属：铜在「软板/发热片」那一行，价格折不动</h4>
-        <p>铜 11 月从 109,889 跌到 96,825 元/吨，单月 <b>−11.9%</b>；上期所沪铜 2612 今日结算 94,710。但附件里铜箔没有单独计价，它含在「软板/发热片」7.92 元/条内，另有「金属扣、螺丝（锌合金/铜）」0.11 元。<b>没有克重就没有单条铜成本</b>，这一格只能先摆行情、摆实盘价，等供应商拆料。锂在 8 万附近磨底，对应 5.50 元电池的下一轮谈价。</p>
+        <h4>金属：铜料只有 4 分钱，7.92 元贵在基材与加工</h4>
+        <p>铜 11 月从 109,889 跌到 96,825 元/吨，单月 <b>−11.9%</b>；但铜箔每片 <b>≤0.1g</b>、整片 0.23g，一条 4 片 ≤0.4g，按 0.0968 元/g 折 <b>≤0.04 元</b>。这轮跌价折到单条只有 <b>0.004 元</b>，可以忽略；反过来铜价翻倍也只多 0.04 元。「软板/发热片」7.92 元花在 <b>PI 基材、NTC3950、焊盘点胶与贴合</b>上，谈这一行要谈料号与工艺，谈铜没有意义。锂在 8 万附近磨底，对应 5.50 元电池的下一轮谈价。</p>
       </div>
       <div class="acard">
         <h4>塑料与纤维：同比高位，而且它在这条腰带上很重</h4>
@@ -1083,7 +1083,7 @@ table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink
     </div>
     <div class="verdict">
       <span class="lb">总 判 断</span>
-      <p>单条 56.51 元里，真正会被大宗行情推动的是 <b>22.05 元织物与皮革</b>和 <b>电子件里的被动件</b>；铜落在 8.58 元的软板/发热片里但未拆料，纸 2.60 元几乎无感。所以谈价顺序是：<b>先谈魔术贴与 PU，再谈软板与 PCB 的拆料口径，最后才是铜和纸</b>。</p>
+      <p>单条 56.51 元里，真正会被大宗行情推动的是 <b>22.05 元织物与皮革</b>和 <b>电子件里的被动件</b>；铜落在 8.58 元的软板/发热片里，但铜料只有 <b>≤0.04 元</b>，可以不管；纸 2.60 元几乎无感。所以谈价顺序是：<b>先谈魔术贴与 PU，再谈软板与 PCB 的基材、料号与交期</b>，铜和纸不必单开一轮。</p>
     </div>
   </section>
 
