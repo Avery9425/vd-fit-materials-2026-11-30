@@ -187,6 +187,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
   font-family:"Noto Serif SC",serif;font-size:13px;color:var(--ink2);letter-spacing:.1em;
 }
 
+/* ---------- core-param marks ---------- */
+.kstar{display:inline-block;color:var(--copper);font-size:11px;margin-right:5px;vertical-align:1px;letter-spacing:0}
+.ksub{display:inline-block;color:#bdb3a2;font-size:11px;margin-right:5px;vertical-align:1px}
+.kleg{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:11.5px;color:var(--ink3);letter-spacing:.05em;padding:9px 14px;border:1px solid var(--line);border-bottom:0;background:#faf8f3}
+.kleg i{font-style:normal;font-size:11px;margin-right:4px}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .analysis{grid-template-columns:1fr}
@@ -256,6 +262,19 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
   table.main.bom tbody td:nth-child(6)::before{content:"备注"}
   table.main.bom tbody td:nth-child(4) .price{font-size:17px}
   table.main.bom tbody td:nth-child(5){font-size:12.5px;color:var(--ink3)}
+  table.imp{font-size:11.5px}
+  table.imp th{width:auto !important;white-space:normal}
+  table.imp th,table.imp td{padding:8px 9px}
+  table.imp.check,table.imp.check tbody,table.imp.check tr,table.imp.check td{display:block;width:100%}
+  table.imp.check thead{display:none}
+  table.imp.check tr,table.imp.check tr.key{background:var(--card);border:1px solid var(--line);margin-bottom:12px;padding:14px 15px}
+  table.imp.check td{border:0;padding:6px 0;border-top:1px solid #f6f3ec;font-size:12.5px}
+  table.imp.check td:nth-child(1){font-size:14.5px;padding:0 0 9px;border-top:0;border-bottom:1px dotted var(--line);color:var(--ink);font-weight:700}
+  table.imp.check td::before{display:block;font-size:10.5px;color:var(--ink4);letter-spacing:.12em;margin-bottom:3px}
+  table.imp.check td:nth-child(1)::before{content:none}
+  table.imp.check td:nth-child(2)::before{content:"附件里的实盘"}
+  table.imp.check td:nth-child(3)::before{content:"公开价（日期 / 口径）"}
+  table.imp.check td:nth-child(4)::before{content:"为什么对不上"}
   .tfoot{font-size:11px;padding:12px 14px;border:1px solid var(--line);background:#faf8f3}
   .tier .lv b{font-size:18px}
 }
@@ -340,8 +359,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
       <div class="finding">
         <span class="idx">03</span>
         <div>
-          <h3>铜的落点对，量级比预想的小<span class="tag t-down">发热模组 0.66 元</span></h3>
-          <p>铜确实压在发热模组上，但实盘里 3 片发热模组共 <b>0.66 元、占 1.2%</b>；铜价 ±10% 对单条的影响不到 <b>0.01 元</b>。铜价的正确用法是<b>核供应商的调价理由</b>，不是算降本空间。</p>
+          <h3>铜的落点是「软板 / 发热片」这一行<span class="tag t-down">7.92 元 / 14.0%</span></h3>
+          <p>BOM 的 A 列原文写的是「<b>软板/发热片</b>」，7.92 元一条，铜箔在这里；另一处是「金属扣、螺丝（锌合金/铜）」2+6 pcs 合计 0.11 元。<b>附件没有铜箔克重，也没有按公斤计价的铜料行</b>，所以铜价折不成单条金额——要算只能请供应商拆料。</p>
         </div>
       </div>
       <div class="finding">
@@ -375,6 +394,10 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
       <h2 class="serif">核心参数看板</h2>
       <span class="en">Core Materials</span>
     </div>
+    <div class="kleg">
+      <span><i class="kstar" style="margin-right:4px">★</i>核心跟踪参数（11 类：塑料 · 钢 · 魔术贴 · 导电硅胶 · 透明硅胶 · 铜 · 锂 · PU 皮 · 灯珠 · 纸 · 各电子件）</span>
+      <span><i class="ksub" style="margin-right:4px">○</i>核心项的上游基料</span>
+    </div>
     <div class="tablewrap">
       <table class="main">
         <thead>
@@ -390,7 +413,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
         <tbody>
           <tr class="cat"><td colspan="6">金属与电池</td></tr>
           <tr>
-            <td><span class="name">电解铜 1#</span><span class="spec">发热片铜箔线路 / 端子线材 / 灯板走线</span></td>
+            <td><span class="name"><span class="kstar">★</span>电解铜 1#</span><span class="spec">发热片铜箔线路 / 端子线材 / 灯板走线</span></td>
             <td><span class="price">96,825<span class="unit">元/吨</span></span><span class="sub2">长江 97,340 · 广东 96,035</span></td>
             <td class="chg flat">11-30</td>
             <td class="chg down">−11.9%<span>月内，11-03 为 109,889</span></td>
@@ -398,7 +421,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>SMM 1# 电解铜均价</b>日频指数，可逐日追溯</td>
           </tr>
           <tr>
-            <td><span class="name">304 不锈钢</span><span class="spec">2.0mm 卷板 / 1.0mm 平板 · 钢片、卡扣、结构件</span></td>
+            <td><span class="name"><span class="kstar">★</span>304 不锈钢</span><span class="spec">2.0mm 卷板 / 1.0mm 平板 · V脸仪电极片主材；腰带无钢件</span></td>
             <td><span class="price">13,912.5<span class="unit">元/吨</span></span><span class="sub2">无锡现货 14,100–14,800</span></td>
             <td class="chg flat">11-30</td>
             <td class="chg flat">±0.5%<span>周内窄幅</span></td>
@@ -406,7 +429,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>生意社不锈钢卷基准价</b>叠加无锡现货报价</td>
           </tr>
           <tr>
-            <td><span class="name">电池级碳酸锂</span><span class="spec">电芯正极原料 · 腰带与 V脸仪电池</span></td>
+            <td><span class="name"><span class="kstar">★</span>电池级碳酸锂</span><span class="spec">电芯正极原料 · 腰带与 V脸仪电池</span></td>
             <td><span class="price">84,250<span class="unit">元/吨</span></span><span class="sub2">期货主力 8.0–8.3 万</span></td>
             <td class="chg flat">11-27</td>
             <td class="chg down">−58%<span>较 5 月约 20 万高点</span></td>
@@ -414,7 +437,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>MMLC 现货中间价</b>期货端参考广期所主力</td>
           </tr>
           <tr>
-            <td><span class="name">聚合物电芯 2500mAh</span><span class="spec">3.7V 软包 · 腰带主供电、V脸仪内置电池</span></td>
+            <td><span class="name"><span class="kstar">★</span>聚合物电芯 2500mAh</span><span class="spec">3.7V 软包 · 腰带主供电、V脸仪内置电池</span></td>
             <td><span class="price">5.50<span class="unit">元/只</span></span><span class="sub2">BOM 实盘大批量价；平台小批 7–14</span></td>
             <td class="chg flat">11 月</td>
             <td class="chg down">−1.84%<span>电芯指数月度，11-11</span></td>
@@ -424,7 +447,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
 
           <tr class="cat"><td colspan="6">塑料 · 皮革 · 硅胶</td></tr>
           <tr>
-            <td><span class="name">ABS</span><span class="spec">外壳、电池仓 · 腰带与 V脸仪注塑件</span></td>
+            <td><span class="name"><span class="kstar">★</span>ABS</span><span class="spec">外壳、电池仓 · 腰带与 V脸仪注塑件</span></td>
             <td><span class="price">11,533<span class="unit">元/吨</span></span><span class="sub2">PC 13,750 元/吨，同比 −1.2%</span></td>
             <td class="chg flat">11-30</td>
             <td class="chg up">+34.5%<span>同比；月内 −10.3%</span></td>
@@ -432,7 +455,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>生意社 ABS 基准价</b>日频，含同比口径</td>
           </tr>
           <tr>
-            <td><span class="name">PU 合成革 1.2mm</span><span class="spec">腰带外层、包边、内衬贴合</span></td>
+            <td><span class="name"><span class="kstar">★</span>PU 合成革 1.2mm</span><span class="spec">腰带外层、包边、内衬贴合</span></td>
             <td><span class="price">13–27<span class="unit">元/米</span></span><span class="sub2">0.7mm 纳帕 8–13.5 元/米</span></td>
             <td class="chg flat">11 月</td>
             <td class="chg flat">按纹路分档<span>价差可达 2 倍</span></td>
@@ -440,7 +463,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>1688 / 阿里巴巴现货挂牌</b>整卷价，非大宗指数</td>
           </tr>
           <tr>
-            <td><span class="name">尼龙魔术贴</span><span class="spec">25–50mm · 腰带绑带（BOM 8.30 元/条，最大单项）</span></td>
+            <td><span class="name"><span class="kstar">★</span>尼龙魔术贴</span><span class="spec">25–50mm · 腰带绑带（BOM 8.30 元/条，最大单项）</span></td>
             <td><span class="price">0.2–3<span class="unit">元/米</span></span><span class="sub2">25mm 通用 0.2–0.6，50mm 加厚 1.5–3</span></td>
             <td class="chg flat">11 月</td>
             <td class="chg up">原料 +36.5%<span>涤纶短纤 8,606 元/吨</span></td>
@@ -448,7 +471,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>1688 现货 + 生意社涤纶短纤</b>辅料看原料端</td>
           </tr>
           <tr>
-            <td><span class="name">有机硅 DMC</span><span class="spec">硅胶基料 · 透明硅胶套、贴肤软胶件</span></td>
+            <td><span class="name"><span class="ksub">○</span>有机硅 DMC</span><span class="spec">硅胶基料 · 透明硅胶套、贴肤软胶件</span></td>
             <td><span class="price">13,300<span class="unit">元/吨</span></span><span class="sub2">一年区间 13,000–14,800</span></td>
             <td class="chg flat">11-30</td>
             <td class="chg down">−8.9%<span>月内，月初 14,600</span></td>
@@ -456,7 +479,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>生意社 DMC 基准价</b>日频，一年低位判定</td>
           </tr>
           <tr>
-            <td><span class="name">硅胶混炼胶 / 液态硅胶</span><span class="spec">硅胶套、贴肤软胶件、密封件</span></td>
+            <td><span class="name"><span class="kstar">★</span>硅胶混炼胶 / 液态硅胶</span><span class="spec">硅胶套、贴肤软胶件、密封件</span></td>
             <td><span class="price">17.5–52<span class="unit">元/kg</span></span><span class="sub2">混炼 17.5–26；LSR 23–52</span></td>
             <td class="chg flat">11 月</td>
             <td class="chg down">随 DMC 走弱<span>基料下行传导中</span></td>
@@ -464,7 +487,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>1688 现货挂牌</b>信越 CHN-9600 报 35 元/kg</td>
           </tr>
           <tr>
-            <td><span class="name">导电硅胶</span><span class="spec">EMS 电极、导电触点、按键</span></td>
+            <td><span class="name"><span class="kstar">★</span>导电硅胶</span><span class="spec">EMS 电极、导电触点、按键</span></td>
             <td><span class="price">26.5–45<span class="unit">元/kg</span></span><span class="sub2">成型件 0.02–0.8 元/个</span></td>
             <td class="chg flat">11 月</td>
             <td class="chg down">基料低位<span>导电填料决定报价</span></td>
@@ -474,7 +497,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
 
           <tr class="cat"><td colspan="6">电子件与纸</td></tr>
           <tr>
-            <td><span class="name">LED 灯珠</span><span class="spec">2835 单色红光 / 3535 大功率 · 腰带灯板、V脸仪光源</span></td>
+            <td><span class="name"><span class="kstar">★</span>LED 灯珠</span><span class="spec">2835 单色红光 / 3535 大功率 · 腰带灯板、V脸仪光源</span></td>
             <td><span class="price">0.03–1.4<span class="unit">元/颗</span></span><span class="sub2">2835 单色 0.03–0.09；3535 大功率 0.7–1.4</span></td>
             <td class="chg flat">11 月</td>
             <td class="chg flat">单价稳定<span>1K–5K 起订</span></td>
@@ -482,7 +505,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>1688 / 阿里现货</b>三安、晶元芯片料号价差大</td>
           </tr>
           <tr>
-            <td><span class="name">贴片电阻 0402/0603</span><span class="spec">厚膜 · 主控板、灯板</span></td>
+            <td><span class="name"><span class="kstar">★</span>贴片电阻 0402/0603</span><span class="spec">厚膜 · 主控板、灯板</span></td>
             <td><span class="price">+10% 至 +20%</span><span class="sub2">2026 年累计涨幅（原厂口径）</span></td>
             <td class="chg flat">年内</td>
             <td class="chg up">+15% 至 +20%<span>国巨自 2 月 1 日起</span></td>
@@ -490,7 +513,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>原厂涨价函与行业报道</b>白银一年涨近两倍，占成本 35–40%</td>
           </tr>
           <tr>
-            <td><span class="name">贴片电容 MLCC</span><span class="spec">0402/0603 X7R · 主控板、灯板</span></td>
+            <td><span class="name"><span class="kstar">★</span>贴片电容 MLCC</span><span class="spec">0402/0603 X7R · 主控板、灯板</span></td>
             <td><span class="price">三轮调价</span><span class="sub2">紧缺料号现货翻 2–3 倍</span></td>
             <td class="chg flat">年内</td>
             <td class="chg up">+30% 至 +50%<span>国巨 7 月全系约 +50%</span></td>
@@ -498,7 +521,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>原厂调价 + 交期数据</b>三星电机 8 月全品类 +30%，交期 52 周</td>
           </tr>
           <tr>
-            <td><span class="name">存储 EEPROM / Flash</span><span class="spec">参数存储、固件 · 主控板</span></td>
+            <td><span class="name"><span class="kstar">★</span>存储 EEPROM / Flash</span><span class="spec">参数存储、固件 · 主控板</span></td>
             <td><span class="price">待季度报价</span><span class="sub2">小容量贴片，按代理季度价</span></td>
             <td class="chg flat">季度</td>
             <td class="chg up">DRAM Q1 +93~98%<span>环比，Q2 +58~63%</span></td>
@@ -506,7 +529,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>TrendForce 合约价</b>DDR5 16GB 现货一年最高 +627%</td>
           </tr>
           <tr>
-            <td><span class="name">PCB / FPC</span><span class="spec">主控板、灯板、按键板</span></td>
+            <td><span class="name"><span class="kstar">★</span>PCB / FPC</span><span class="spec">主控板、灯板、按键板</span></td>
             <td><span class="price">按板厂核价</span><span class="sub2">层数、面积、工艺决定单价</span></td>
             <td class="chg flat">按月</td>
             <td class="chg up">跟铜与覆铜板<span>铜跌则下谈有据</span></td>
@@ -514,7 +537,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src"><b>板厂报价</b>覆铜板随铜价传导，无公开统一指数</td>
           </tr>
           <tr>
-            <td><span class="name">白卡纸 230–400g</span><span class="spec">彩盒、说明书、内托</span></td>
+            <td><span class="name"><span class="kstar">★</span>白卡纸 230–400g</span><span class="spec">彩盒、说明书、内托</span></td>
             <td><span class="price">3,736.67<span class="unit">元/吨</span></span><span class="sub2">一年区间 3,736.67–4,386.67</span></td>
             <td class="chg flat">11-30</td>
             <td class="chg down">−3.35%<span>月内；同比约 −19%</span></td>
@@ -588,12 +611,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
 
     <div class="tiers">
       <div class="tier">
-        <div class="lv"><b><em>01 / HEATER</em>发热模组</b><span>3 片 · 单条合计</span></div>
+        <div class="lv"><b><em>01 / HEATER</em>软板 / 发热片</b><span>+ 发热模组 3 片</span></div>
         <div class="body">
-          <p>实盘 <b>3 片 × 0.22 元 = 0.66 元</b>，占整条 1.2%。铜价 96,825 元/吨、月内跌 11.9%，但这个量级下铜价 ±10% 对单条的影响不到 <b>0.01 元</b>。</p>
-          <p>判断：<b>铜的落点确实是发热片，但它在成本里不是一个大数</b>。铜价该用来核供应商的调价理由是否站得住，不该拿来算降本空间。</p>
+          <p>BOM 里「<b>软板/发热片</b>」是 1 PCS、<b>7.92 元</b>，占整条 14.0%，铜箔就在这一行；另「发热模组」3 片 × 0.22 元 = <b>0.66 元</b>。两行合计 8.58 元、占 15.2%。</p>
+          <p>附件只给到整件单价，<b>没有铜箔克重、没有按公斤的铜料行</b>。所以铜价目前只能当外部参照：上期所沪铜 2612 结算 94,710 元/吨（12-01），SMM 1# 现货 96,825 元/吨（11-30）。</p>
         </div>
-        <div class="side"><b>单条成本</b><span class="big">0.66 元</span>占 1.2%<br><b>谈价抓手</b>用铜价核报价，不指望它降本</div>
+        <div class="side"><b>单条成本</b><span class="big">8.58 元</span>占 15.2%<br><b>谈价抓手</b>请供应商按铜箔克重拆料，再谈月度联动</div>
       </div>
       <div class="tier">
         <div class="lv"><b><em>02 / LEATHER</em>PU 系</b><span>主腰带 + 灵动带 + 潜水料</span></div>
@@ -628,7 +651,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
         <tbody>
           <tr class="cat"><td colspan="6">按小计从高到低 · 22 项</td></tr>
           <tr>
-            <td><span class="name">背胶魔术贴 / 毛面</span><span class="spec">涤纶带双面胶 + 尼龙毛面</span></td>
+            <td><span class="name"><span class="kstar">★</span>背胶魔术贴 / 毛面</span><span class="spec">涤纶带双面胶 + 尼龙毛面</span></td>
             <td>3 + 2 片</td>
             <td class="mono">—</td>
             <td><span class="price">8.30</span></td>
@@ -636,7 +659,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">最大单项；上游涤纶短纤同比 +36.5%</td>
           </tr>
           <tr>
-            <td><span class="name">软板</span><span class="spec">焊接漆包线 NTC3950/100k±1% 耐 150℃</span></td>
+            <td><span class="name"><span class="kstar">★</span>软板 / 发热片</span><span class="spec">铜箔 + PI 基材 · NTC3950/100k±1% 耐 150℃（BOM 原文「软板/发热片」）</span></td>
             <td>1 PCS</td>
             <td class="mono">7.92</td>
             <td><span class="price">7.92</span></td>
@@ -644,7 +667,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">软板 + NTC 一体，含焊盘点胶</td>
           </tr>
           <tr>
-            <td><span class="name">PCB 主板</span><span class="spec">四层绿色 · 中频 CH23044 · 三档温控 / 六种模式</span></td>
+            <td><span class="name"><span class="kstar">★</span>PCB 主板</span><span class="spec">四层绿色 · 中频 CH23044 · 三档温控 / 六种模式</span></td>
             <td>1 PCS</td>
             <td class="mono">7.70</td>
             <td><span class="price">7.70</span></td>
@@ -652,7 +675,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">含 MCU、MLCC、电阻、存储</td>
           </tr>
           <tr>
-            <td><span class="name">导电 PU 膜裁片</span><span class="spec">黑色导电 PU 膜 · EMS 电极层</span></td>
+            <td><span class="name"><span class="kstar">★</span>导电 PU 膜裁片</span><span class="spec">黑色导电 PU 膜 · EMS 电极层</span></td>
             <td>2 PCS</td>
             <td class="mono">3.40</td>
             <td><span class="price">6.80</span></td>
@@ -660,7 +683,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">导电填料（银/碳）定价，与铜价弱相关</td>
           </tr>
           <tr>
-            <td><span class="name">主腰带</span><span class="spec">EMS 发热腰带 · 杏色 PU 料</span></td>
+            <td><span class="name"><span class="kstar">★</span>主腰带</span><span class="spec">EMS 发热腰带 · 杏色 PU 料</span></td>
             <td>1 PCS</td>
             <td class="mono">6.60</td>
             <td><span class="price">6.60</span></td>
@@ -668,7 +691,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">PU 革平台价 13–27 元/米</td>
           </tr>
           <tr>
-            <td><span class="name">电池</span><span class="spec">3.7V 2500mAh 104050 · 保护板 + 50mm 出线</span></td>
+            <td><span class="name"><span class="kstar">★</span>电池</span><span class="spec">3.7V 2500mAh 104050 · 保护板 + 50mm 出线</span></td>
             <td>1 PCS</td>
             <td class="mono">5.50</td>
             <td><span class="price">5.50</span></td>
@@ -692,7 +715,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">丝印工序另计在单价内</td>
           </tr>
           <tr>
-            <td><span class="name">彩盒</span><span class="spec">外包装</span></td>
+            <td><span class="name"><span class="kstar">★</span>彩盒</span><span class="spec">外包装</span></td>
             <td>1 PCS</td>
             <td class="mono">1.69</td>
             <td><span class="price">1.69</span></td>
@@ -708,7 +731,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">与丝印裁片同料，差在工序</td>
           </tr>
           <tr>
-            <td><span class="name">面盖</span><span class="spec">PC 半透 · 光面半透明黑</span></td>
+            <td><span class="name"><span class="kstar">★</span>面盖</span><span class="spec">PC 半透 · 光面半透明黑</span></td>
             <td>1 PCS</td>
             <td class="mono">1.10</td>
             <td><span class="price">1.10</span></td>
@@ -716,7 +739,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">PC 13,750 元/吨，同比 −1.2%</td>
           </tr>
           <tr>
-            <td><span class="name">底壳</span><span class="spec">ABS+PC 合金料</span></td>
+            <td><span class="name"><span class="kstar">★</span>底壳</span><span class="spec">ABS+PC 合金料</span></td>
             <td>1 PCS</td>
             <td class="mono">1.00</td>
             <td><span class="price">1.00</span></td>
@@ -724,7 +747,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
             <td class="src">ABS 同比 +34.5%，但单件用量小</td>
           </tr>
           <tr>
-            <td><span class="name">发热模组</span><span class="spec">发热片 + NTC · 每条 3 片</span></td>
+            <td><span class="name"><span class="kstar">★</span>发热模组</span><span class="spec">发热片 + NTC · 每条 3 片</span></td>
             <td>3 PCS</td>
             <td class="mono">0.22</td>
             <td><span class="price">0.66</span></td>
@@ -810,6 +833,57 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
         <span><b>不含</b> 组装人工、外箱、运费、模具摊销与不良损耗。</span>
       </div>
     </div>
+
+    <div class="sechead" style="margin-top:46px">
+      <span class="no">3.1</span>
+      <h2 class="serif">铜 · 电池 · 存储 · 电阻 · 电容：实盘价与公开价</h2>
+      <span class="en">Price Check</span>
+    </div>
+    <table class="imp check">>
+      <thead>
+        <tr>
+          <th style="width:118px">项目</th>
+          <th style="width:250px">附件里的实盘</th>
+          <th style="width:250px">公开价（日期 / 口径）</th>
+          <th>为什么对不上</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="key">
+          <td><b>铜</b></td>
+          <td>无按公斤计价的铜料行。铜箔含在「软板/发热片」<b>7.92 元/条</b>内，未拆价；「金属扣、螺丝（锌合金/铜）」2+6 pcs 合计 <b>0.11 元</b></td>
+          <td>上期所沪铜 2612 结算 <b>94,710 元/吨</b>（12-01）<br>SMM 1# 电解铜 <b>96,825 元/吨</b>（11-30 现货）</td>
+          <td>附件只给整件单价，没有铜箔克重，也没有铜料单价；吨价无法折成单条金额。</td>
+        </tr>
+        <tr>
+          <td><b>电池</b></td>
+          <td>3.7V 2500mAh 104050 带保护板、50mm 出线，<b>5.50 元/只</b></td>
+          <td>钴酸锂消费电芯指数 <b>8.00 元/Ah</b>（11-11，折 2.5Ah 约 20 元/只）<br>平台小批 <b>7–14 元/只</b>（11 月）</td>
+          <td>三种口径：电芯厂出厂指数 / 贸易小批 / 我方批量含税。没有公开的单体成交价。</td>
+        </tr>
+        <tr>
+          <td><b>存储</b><br><span style="font-size:11px;color:var(--ink3)">EEPROM / 小容量 Flash</span></td>
+          <td><b>未单列</b>，含在 PCB <b>7.70 元/条</b>内</td>
+          <td>无型号级公开现货价。可查到的只有合约涨幅：DRAM 2026 Q1 环比 <b>+93~98%</b>、部分 NOR/MCU 型号 <b>+15~80%</b></td>
+          <td>按型号、容量、封装定价，免费源不发布单颗成交价；要实时价需付费终端。</td>
+        </tr>
+        <tr>
+          <td><b>贴片电阻</b></td>
+          <td><b>未单列</b>，含在 PCB <b>7.70 元/条</b>内</td>
+          <td>平台 <b>1.5–4 元/千只</b>（0402/0603/1206，11 月）<br>国巨 RC 系列 +15~20%、厚声/合科泰 +8~20%、昶龙 +10~20%</td>
+          <td>无期货合约、无统一指数；型号多，按千只报价，任何单一价格都不代表我方用料。</td>
+        </tr>
+        <tr>
+          <td><b>贴片电容</b><br><span style="font-size:11px;color:var(--ink3)">MLCC</span></td>
+          <td><b>未单列</b>，含在 PCB <b>7.70 元/条</b>内</td>
+          <td>平台 <b>3–20 元/千只</b><br>三星电机 8-01 全品类 +30%、国巨 7-01 全系约 +50%；交期最长 <b>52 周</b></td>
+          <td>同上；高容高压与消费级价差数倍，公开报价不区分我方用料。</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="tfoot" style="margin-top:0;border-top:0">
+      <span><b>说明</b> 这五项都没有可公开拉取的「大宗实时成交价」：铜与锂只有交易所期货价，电池、存储、电阻、电容属加工件与型号件，公开源只发布指数、涨幅或平台挂牌价。附件里的实盘价即我方采购价，是唯一的成本依据。</span>
+    </div>
   </section>
 
   <!-- ===== 04 ===== -->
@@ -859,11 +933,11 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
           <td>被动件在 PCB 报价里占比小；真正的风险是交期（MLCC 最长 52 周）与料号变更。</td>
         </tr>
         <tr>
-          <td><b>发热模组</b></td>
-          <td class="num">0.66 元</td>
-          <td>电解铜 96,825 元/吨<br>月内 −11.9%</td>
-          <td class="num">铜价 ±10%<br><span class="neg">&lt; 0.01 元</span></td>
-          <td>铜的落点确实是发热片，但 3 片共 0.66 元，量级太小。铜价用来核报价，不用来算降本。</td>
+          <td><b>软板 / 发热片</b></td>
+          <td class="num">8.58 元</td>
+          <td>沪铜 2612 结算 94,710<br>SMM 现货 96,825（11-30）</td>
+          <td class="num">未拆料<br><span>无法折算</span></td>
+          <td>铜箔含在 7.92 元整件里，附件没有克重。要算单条铜成本，须请供应商按铜箔重量拆价。</td>
         </tr>
         <tr>
           <td><b>彩盒</b></td>
@@ -885,8 +959,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
     </div>
     <div class="analysis">
       <div class="acard">
-        <h4>金属：铜在跌，但它只值 0.66 元</h4>
-        <p>铜 11 月从 109,889 跌到 96,825 元/吨，单月 <b>−11.9%</b>，跌得顺、幅度也够。可铜在这条腰带上只落在发热模组里——3 片共 <b>0.66 元、占 1.2%</b>，铜价再跌 10%，单条也只省不到 1 分钱。锂在 8 万附近磨底，对应的是 5.50 元电池的下一轮谈价筹码，不是当期成本。金属这一档的任务是<b>核报价</b>：供应商说要涨，就用 SMM 与广期所的数据去对。</p>
+        <h4>金属：铜在「软板/发热片」那一行，价格折不动</h4>
+        <p>铜 11 月从 109,889 跌到 96,825 元/吨，单月 <b>−11.9%</b>；上期所沪铜 2612 今日结算 94,710。但附件里铜箔没有单独计价，它含在「软板/发热片」7.92 元/条内，另有「金属扣、螺丝（锌合金/铜）」0.11 元。<b>没有克重就没有单条铜成本</b>，这一格只能先摆行情、摆实盘价，等供应商拆料。锂在 8 万附近磨底，对应 5.50 元电池的下一轮谈价。</p>
       </div>
       <div class="acard">
         <h4>塑料与纤维：同比高位，而且它在这条腰带上很重</h4>
@@ -903,7 +977,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
     </div>
     <div class="verdict">
       <span class="lb">总 判 断</span>
-      <p>单条 56.51 元里，真正会被大宗行情推动的是 <b>22.05 元织物与皮革</b>和 <b>电子件里的被动件</b>；金属 0.66 元、纸 2.60 元都只是零头。所以谈价顺序要反过来：<b>先谈魔术贴与 PU，再谈软板与 PCB，最后才是铜和纸</b>。顺序反了，花两周谈下来的是几毛钱，丢掉的是交付。</p>
+      <p>单条 56.51 元里，真正会被大宗行情推动的是 <b>22.05 元织物与皮革</b>和 <b>电子件里的被动件</b>；铜落在 8.58 元的软板/发热片里但未拆料，纸 2.60 元几乎无感。所以谈价顺序是：<b>先谈魔术贴与 PU，再谈软板与 PCB 的拆料口径，最后才是铜和纸</b>。</p>
     </div>
   </section>
 
@@ -953,7 +1027,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
 
   <footer>
     <div class="footmeta">
-      <span>数据基准日 2026-11-30</span>
+      <span>数据基准日 2026-11-30 · 铜期货更新至 12-01</span>
       <span>覆盖 7 条产品线 / 16 项行情 / 腰带 BOM 22 项</span>
       <span>VD FIT产品团队</span>
     </div>
