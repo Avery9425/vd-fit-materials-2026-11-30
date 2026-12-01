@@ -193,6 +193,13 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
 .kleg{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:11.5px;color:var(--ink3);letter-spacing:.05em;padding:9px 14px;border:1px solid var(--line);border-bottom:0;background:#faf8f3}
 .kleg i{font-style:normal;font-size:11px;margin-right:4px}
 
+/* ---------- 07 数据源 ---------- */
+.srcintro{font-size:12.5px;color:var(--ink3);line-height:1.9;margin:0}
+.srchead{font-size:11px;letter-spacing:.16em;color:var(--copper);font-weight:700;margin:30px 0 10px}
+.srchead:first-of-type{margin-top:22px}
+table.imp.srcs td:first-child{font-weight:500;color:var(--ink)}
+table.imp.srcs td:first-child .st{display:block;font-size:10.5px;color:var(--ink4);font-weight:400;margin-top:2px;letter-spacing:.02em}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .analysis{grid-template-columns:1fr}
@@ -322,6 +329,10 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
   table.imp.sc.check td:nth-child(2)::before{content:"附件里的实盘"}
   table.imp.sc.check td:nth-child(3)::before{content:"公开价（日期 / 口径）"}
   table.imp.sc.check td:nth-child(4)::before{content:"为什么对不上"}
+  /* 07 数据源 */
+  table.imp.sc.srcs td:nth-child(2)::before{content:"覆盖"}
+  table.imp.sc.srcs td:nth-child(3)::before{content:"能不能拉取"}
+  table.imp.sc.srcs td:nth-child(4)::before{content:"口径与限制"}
   .tfoot{font-size:11px;padding:12px 14px;border:1px solid var(--line);background:#faf8f3}
   .tier .lv b{font-size:18px}
   /* 导航：打印按钮固定在右端，不参与横向滚动 */
@@ -391,11 +402,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
   <div class="inner">
     <div class="brand"><i></i><b>原材料实时价格分析</b></div>
     <a href="#s1">结论</a>
-    <a href="#s2">核心看板</a>
+    <a href="#s2">看板</a>
     <a href="#s3">腰带 BOM</a>
     <a href="#s4">成本传导</a>
     <a href="#s5">走势</a>
-    <a href="#s6">跟踪节奏</a>
+    <a href="#s6">节奏</a>
+    <a href="#s7">数据源</a>
     <button class="print" onclick="window.print()" title="打印或存为 PDF" aria-label="打印或存为 PDF">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 9V3h12v6"></path>
@@ -976,7 +988,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
       </tbody>
     </table>
     <div class="tfoot" style="margin-top:0;border-top:0">
-      <span><b>说明</b> 这五项都没有可公开拉取的「大宗实时成交价」：铜与锂只有交易所期货价，电池、存储、电阻、电容属加工件与型号件，公开源只发布指数、涨幅或平台挂牌价。附件里的实盘价即我方采购价，是唯一的成本依据。</span>
+      <span><b>说明</b> 这五项都没有可公开拉取的「大宗实时成交价」：铜与锂只有交易所期货价，电池、存储、电阻、电容属加工件与型号件。电池、存储、电阻、电容可按料号在立创商城、云汉芯城、Digi-Key 取到现货价，但那是小批量含税价，与 BOM 大批量价不可直接比。附件里的实盘价即我方采购价，是唯一的成本依据。</span>
     </div>
   </section>
 
@@ -1114,8 +1126,143 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
     </div>
   </section>
 
+  <!-- ===== 07 ===== -->
+  <section id="s7">
+    <div class="sechead">
+      <span class="no">07</span>
+      <h2 class="serif">数据源清单</h2>
+      <span class="en">Sources</span>
+    </div>
+    <p class="srcintro">按物料分层取数：金属、化工、纸走交易所与基准价平台；芯片、被动件、连接器走元器件平台，可按料号查现货；整体成本趋势看研究机构。每行都写明能不能程序化拉取，以及价格属于什么口径。</p>
+
+    <div class="srchead">大宗金属 · 化工 · 纸</div>
+    <table class="imp sc srcs">
+      <thead>
+        <tr>
+          <th style="width:180px">数据源</th>
+          <th style="width:280px">覆盖什么</th>
+          <th style="width:230px">能不能拉取</th>
+          <th>口径与限制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SMM 上海有色网<span class="st">smm.cn</span></td>
+          <td>铜、铝、锌、镍现货均价与升贴水</td>
+          <td>网页公开可读；历史序列需会员</td>
+          <td>现货均价与报价区间，不是成交价</td>
+        </tr>
+        <tr>
+          <td>生意社 100ppi<span class="st">100ppi.com</span></td>
+          <td>ABS、PC、涤纶短纤、白卡纸、304 不锈钢、有机硅 DMC 基准价</td>
+          <td>免费网页，无官方接口，需按日人工取</td>
+          <td>基准价，同源同口径，适合作同比</td>
+        </tr>
+        <tr>
+          <td>上海期货交易所<span class="st">shfe.com.cn</span></td>
+          <td>铜、螺纹钢、不锈钢、纸浆、胶版印刷纸 期货日行情</td>
+          <td>官方日行情 JSON 免费直拉</td>
+          <td>期货结算价，与现货之间有基差</td>
+        </tr>
+        <tr>
+          <td>广州期货交易所<span class="st">gfex.com.cn</span></td>
+          <td>碳酸锂期货</td>
+          <td>官网日行情可拉取</td>
+          <td>主力合约价，波动大于现货</td>
+        </tr>
+        <tr>
+          <td>商务部商品价格网<span class="st">price.mofcom.gov.cn</span></td>
+          <td>金属矿产、能源化工、粮农土畜 官方价格</td>
+          <td>网页查询，需人工取数</td>
+          <td>官方口径，更新慢于日频，用于验证</td>
+        </tr>
+        <tr>
+          <td>MetalMiner（MM）<span class="st">agmetalminer.com</span></td>
+          <td>金属矿产品报价与金属指数评论</td>
+          <td>订阅制，无免费接口</td>
+          <td>适合结构件、外壳的金属基准</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="srchead">电子元器件</div>
+    <table class="imp sc srcs">
+      <thead>
+        <tr>
+          <th style="width:180px">数据源</th>
+          <th style="width:280px">覆盖什么</th>
+          <th style="width:230px">能不能拉取</th>
+          <th>口径与限制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>立创商城<span class="st">lcsc.com</span></td>
+          <td>芯片、电容、电阻、连接器 现货价与库存</td>
+          <td>按型号网页查询，价格按数量分档；无公开免费接口，批量取数要自建抓取</td>
+          <td>小批量现货含税价，交期短，落在我方成本的上限</td>
+        </tr>
+        <tr>
+          <td>云汉芯城 HiBOM<span class="st">ickey.cn</span></td>
+          <td>整张 BOM 批量询价、库存、交期、替代料</td>
+          <td>需账号，BOM 上传后批量比价</td>
+          <td>代理口径，最接近量产价</td>
+        </tr>
+        <tr>
+          <td>采芯网</td>
+          <td>多原厂报价聚合、BOM 智能报价</td>
+          <td>网页查询，按料号逐个核对</td>
+          <td>聚合报价，同型号不同批次仍有价差</td>
+        </tr>
+        <tr>
+          <td>Digi-Key<span class="st">digikey.cn</span></td>
+          <td>进口与高可靠元器件，标明 MOQ 与交期</td>
+          <td>有官方 API，需注册后申请 key</td>
+          <td>含税含运，单价偏高，作上限基准</td>
+        </tr>
+        <tr>
+          <td>Mouser<span class="st">mouser.cn</span></td>
+          <td>同上，可按日期导出价格清单</td>
+          <td>有官方 API，需 key</td>
+          <td>同上，交期随库存波动</td>
+        </tr>
+        <tr>
+          <td>BOM.AI 数据中心</td>
+          <td>元器件行业景气指数与价格趋势</td>
+          <td>需账号</td>
+          <td>指数类，用于判断采购时点，不能替代报价</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="srchead">趋势与研究</div>
+    <table class="imp sc srcs">
+      <thead>
+        <tr>
+          <th style="width:180px">数据源</th>
+          <th style="width:280px">覆盖什么</th>
+          <th style="width:230px">能不能拉取</th>
+          <th>口径与限制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TrendForce<span class="st">trendforce.cn</span></td>
+          <td>存储、面板、被动件的价格与产能</td>
+          <td>订阅报告</td>
+          <td>机构口径，月频与季频，适合判周期</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="verdict">
+      <span class="lb">取数规矩</span>
+      <p>同一物料至少两个独立源，差异超出正常区间<b>先查口径，再改单价</b>；每次询价确认<b>含税否、起订量、交期</b>三项，缺一项价格就不可比；BOM 成本看趋势与结构，存储这类涨价周期比单日绝对价更有决策价值。</p>
+    </div>
+  </section>
+
   <div class="endnote">
-    <div class="enrow"><b>价格口径</b>公开基准价取自 SMM、生意社、TrendForce、广期所与主流 B2B 平台挂牌价，逐项标注取价日，可追溯；标注为区间的为现货报价带，不是成交价。所有价格为含税参考价，不含运费、账期与牌号溢价。原厂调价幅度为公告口径，不代表实际采购价。</div>
+    <div class="enrow"><b>价格口径</b>公开基准价取自 SMM、生意社、上期所、广期所、TrendForce 与主流 B2B 平台挂牌价，逐项标注取价日，可追溯；标注为区间的为现货报价带，不是成交价。元器件现货价按料号自立创商城、云汉芯城、采芯网、Digi-Key、Mouser 查询，属小批量含税价。所有价格为含税参考价，不含运费、账期与牌号溢价。原厂调价幅度为公告口径，不代表实际采购价。</div>
     <div class="enrow"><b>看板口径</b>金属与塑料按吨/公斤报价折算，电子件按颗/只报价；02 板块为外部行情，用于判断趋势与核报价。03 板块为腰带物料清单的实盘单价与用量，单条 56.51 元为含税物料成本，不含人工、外箱与运费。「价格位置」以该品种一年区间为参照，不以单日涨跌定性。</div>
   </div>
 
