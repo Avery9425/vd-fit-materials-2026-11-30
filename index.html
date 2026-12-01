@@ -82,14 +82,8 @@ h1.title em{font-style:normal;color:var(--copper)}
 .factbar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
 .factbar .cell{background:var(--card);padding:18px 20px}
 .factbar .k{display:block;font-size:11px;letter-spacing:.14em;color:var(--ink3);margin-bottom:6px}
-.factbar .v{display:block;font-family:var(--num);font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+.factbar .v{display:block;font-family:var(--num);font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.2;white-space:nowrap}
 .factbar .u{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px;letter-spacing:.02em}
-
-.notebox{
-  margin-top:22px;border-left:2px solid var(--copper);background:var(--copper-soft);
-  padding:12px 18px;font-size:12.5px;color:#6d4a30;line-height:1.75;
-}
-.notebox b{color:var(--copper)}
 
 /* ---------- section ---------- */
 section{padding:62px 0 0}
@@ -97,7 +91,6 @@ section{padding:62px 0 0}
 .sechead .no{font-family:var(--num);font-size:13px;font-weight:700;color:var(--copper);letter-spacing:.1em;padding-bottom:4px}
 .sechead h2{font-family:"Noto Serif SC",serif;font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .sechead .en{margin-left:auto;font-size:10.5px;letter-spacing:.14em;color:var(--ink4);text-transform:uppercase;padding-bottom:5px;white-space:nowrap}
-.lead{font-size:14.5px;color:var(--ink2);margin:16px 0 26px;max-width:860px}
 
 .findings{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
 .finding{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -112,89 +105,53 @@ section{padding:62px 0 0}
 .t-down{color:var(--green);border-color:#bcd5c8;background:var(--green-soft)}
 .t-flat{color:var(--ink3);border-color:var(--line);background:#f7f5f0}
 
-/* ---------- filters ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
-.filters button{
-  font-family:inherit;font-size:12.5px;letter-spacing:.04em;
-  background:transparent;border:1px solid var(--line);color:var(--ink2);
-  padding:5px 13px;cursor:pointer;border-radius:2px;
-}
-.filters button:hover{border-color:var(--ink3);color:var(--ink)}
-.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-
 /* ---------- table ---------- */
 .tablewrap{border:1px solid var(--line);background:var(--card)}
-table.main{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1080px}
+table.main{width:100%;border-collapse:collapse;font-size:12.5px}
 table.main thead th{
-  position:sticky;top:52px;z-index:5;background:#f4f1ea;color:var(--ink2);font-weight:500;
+  background:#f4f1ea;color:var(--ink2);font-weight:500;
   font-size:11px;letter-spacing:.08em;text-align:left;padding:11px 12px;
   border-bottom:1px solid var(--line);white-space:nowrap;
 }
-table.main tbody td{padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+table.main tbody td{padding:12px;border-bottom:1px solid var(--line2);vertical-align:top}
 table.main tbody tr:hover{background:#fcfaf6}
 table.main tbody tr.cat{background:#faf8f3}
 table.main tbody tr.cat td{padding:8px 12px;font-size:11px;letter-spacing:.18em;color:var(--copper);font-weight:700;border-bottom:1px solid var(--line)}
-.tablewrap .name{color:var(--ink);font-weight:500}
-.tablewrap .spec{display:block;font-size:11px;color:var(--ink3);font-weight:400;margin-top:1px;letter-spacing:.01em;line-height:1.5}
-.tablewrap .price{font-family:var(--num);font-size:13.5px;font-weight:700;white-space:nowrap}
+.tablewrap .name{color:var(--ink);font-weight:500;font-size:13px;line-height:1.5;display:block}
+.tablewrap .spec{display:block;font-size:11px;color:var(--ink3);font-weight:400;margin-top:3px;letter-spacing:.01em;line-height:1.55}
+.tablewrap .price{font-family:var(--num);font-size:14px;font-weight:700;white-space:nowrap;display:block}
 .tablewrap .unit{font-size:11px;color:var(--ink3);margin-left:3px;font-weight:400}
-.tablewrap .est{display:block;font-size:11px;color:var(--amber);line-height:1.5;margin-top:2px;white-space:nowrap}
+.tablewrap .sub2{display:block;font-size:11px;color:var(--ink3);line-height:1.5;margin-top:3px}
 .tablewrap .chg{font-family:var(--num);white-space:nowrap;font-size:12.5px}
+.tablewrap .chg span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:11px;color:var(--ink3);letter-spacing:0}
 .chg.up{color:var(--red)}
 .chg.down{color:var(--green)}
 .chg.flat{color:var(--ink3)}
-.badge{display:inline-block;font-size:10.5px;letter-spacing:.04em;padding:1px 6px;border:1px solid;line-height:1.6}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.04em;padding:1px 7px;border:1px solid;line-height:1.7;white-space:nowrap}
 .b-low{color:var(--green);background:var(--green-soft);border-color:#c3d9cd}
 .b-mid{color:var(--amber);background:var(--amber-soft);border-color:#ecdcba}
 .b-high{color:var(--red);background:var(--red-soft);border-color:#eccfcb}
 .b-na{color:var(--ink3);background:#f6f4ef;border-color:var(--line)}
-.src{font-size:11px;color:var(--ink3);line-height:1.45}
+.src{font-size:11px;color:var(--ink3);line-height:1.5}
 .src b{display:block;color:var(--ink2);font-weight:500;font-size:11.5px}
 .tfoot{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 16px;border-top:1px solid var(--line);background:#faf8f3;font-size:11.5px;color:var(--ink3)}
 .tfoot span b{color:var(--ink2);font-weight:500}
 
-/* ---------- product cards ---------- */
-.prodgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.prod{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-.prod .ph{padding:16px 20px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.prod .ph .n{font-family:var(--num);font-size:11px;color:var(--copper);letter-spacing:.12em}
-.prod .ph h3{font-size:16.5px;font-weight:700;letter-spacing:.01em}
-.prod .ph .lv{margin-left:auto;font-size:10.5px;letter-spacing:.1em;color:var(--ink3);border:1px solid var(--line);padding:1px 7px}
-.prod .pb{padding:14px 20px 18px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tags span{font-size:11.5px;color:var(--ink2);background:#f6f4ef;border:1px solid var(--line2);padding:2px 8px;letter-spacing:.02em}
-.tags span.hot{color:var(--red);background:var(--red-soft);border-color:#edd3d0}
-table.mini{width:100%;border-collapse:collapse;font-size:12.5px}
-table.mini th{text-align:left;font-weight:500;color:var(--ink3);font-size:11px;letter-spacing:.08em;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
-table.mini td{padding:6px 8px 6px 0;border-bottom:1px dotted var(--line2);color:var(--ink2);vertical-align:top}
-table.mini td:last-child,table.mini th:last-child{text-align:right;padding-right:0;white-space:nowrap}
-table.mini td .mono{color:var(--ink);font-size:12px}
-.bar{display:flex;height:6px;margin-top:14px;border:1px solid var(--line)}
-.bar i{display:block;height:100%}
-.barlist{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:11px;color:var(--ink3)}
-.barlist b{font-weight:500;color:var(--ink2)}
-.pdnote{margin-top:12px;font-size:12px;color:var(--ink3);line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
-.pdnote b{color:var(--ink2);font-weight:500}
+/* ---------- big three ---------- */
+.tiers{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tier{display:grid;grid-template-columns:104px 1fr 236px;gap:26px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tier .lv b{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;display:block;letter-spacing:-.01em;line-height:1.35}
+.tier .lv b em{font-style:normal;font-size:10.5px;font-family:var(--num);color:var(--copper);letter-spacing:.12em;display:block;margin-bottom:3px}
+.tier .lv span{font-size:11.5px;color:var(--ink3);display:block;margin-top:4px;line-height:1.6}
+.tier .body h4{font-size:14px;font-weight:700;margin-bottom:8px;line-height:1.55}
+.tier .body p{font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:8px}
+.tier .body p:last-child{margin-bottom:0}
+.tier .body p b{color:var(--ink);font-weight:500}
+.tier .side{font-size:12px;color:var(--ink3);border-left:1px solid var(--line2);padding-left:20px;line-height:1.7}
+.tier .side b{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink2);margin-bottom:5px;font-weight:500}
+.tier .side .big{font-family:var(--num);font-size:20px;font-weight:700;color:var(--copper);display:block;letter-spacing:-.4px;line-height:1.3}
 
-/* ---------- charts ---------- */
-.chartgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:4px}
-.chartbox{background:var(--card);border:1px solid var(--line);padding:20px 22px 16px}
-.chartbox h3{font-size:13.5px;font-weight:700;margin-bottom:2px}
-.chartbox .sub{font-size:11.5px;color:var(--ink3);margin-bottom:16px;line-height:1.6}
-.spark{width:100%;height:150px;display:block}
-.spark .gl{stroke:#eae5db;stroke-width:1}
-.spark .ln{fill:none;stroke:var(--copper);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-.spark .ar{fill:url(#ga)}
-.spark text{font-family:var(--num);font-size:9px;fill:#9aa4ac}
-.spark .pt{fill:var(--copper)}
-.hbars{display:flex;flex-direction:column;gap:11px;margin-top:6px}
-.hbar{display:grid;grid-template-columns:78px 1fr 54px;align-items:center;gap:10px;font-size:12px}
-.hbar .lb{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbar .track{position:relative;height:12px;background:#f2efe8}
-.hbar .track i{position:absolute;top:0;height:100%;display:block}
-.hbar .vv{font-family:var(--num);text-align:right;font-size:12px;font-weight:700}
-
-/* ---------- analysis ---------- */
+/* ---------- impact table ---------- */
 table.imp{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border:1px solid var(--line);margin-top:6px}
 table.imp th{background:#f4f1ea;color:var(--ink2);font-weight:500;font-size:11px;letter-spacing:.06em;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 table.imp td{padding:11px 12px;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:top;line-height:1.65}
@@ -204,56 +161,26 @@ table.imp .neg{color:var(--green)}
 table.imp .pos{color:var(--red)}
 table.imp tr.key{background:#fdfaf3}
 
+/* ---------- analysis ---------- */
 .analysis{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:26px}
 .acard{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--copper);padding:18px 20px}
 .acard h4{font-size:13.5px;font-weight:700;margin-bottom:7px;letter-spacing:.01em}
-.acard p{font-size:13px;color:var(--ink2);line-height:1.78}
+.acard p{font-size:13px;color:var(--ink2);line-height:1.8}
 .acard p b{color:var(--ink);font-weight:500}
-.acard .big{font-family:var(--num);font-size:24px;font-weight:700;color:var(--copper);display:block;margin-bottom:4px;letter-spacing:-.5px}
+.acard .big{font-family:var(--num);font-size:23px;font-weight:700;color:var(--copper);display:block;margin-bottom:4px;letter-spacing:-.5px}
 
-.priority{margin-top:22px;border:1px solid var(--line);background:var(--card)}
-.priority .ph{padding:14px 20px;border-bottom:1px solid var(--line2);font-size:13px;font-weight:700}
-.priority ol{list-style:none;counter-reset:p}
-.priority li{
-  counter-increment:p;display:grid;grid-template-columns:34px 1fr auto;gap:12px;
-  padding:12px 20px;border-bottom:1px solid var(--line2);align-items:center;font-size:13px;
+.verdict{
+  margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:20px 0;display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start;
 }
-.priority li:last-child{border-bottom:0}
-.priority li::before{
-  content:counter(p);font-family:var(--num);font-size:12px;font-weight:700;color:#fff;
-  background:var(--copper);width:21px;height:21px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-}
-.priority li .t{color:var(--ink);font-weight:500}
-.priority li .t span{display:block;font-size:11.5px;color:var(--ink3);font-weight:400;margin-top:1px;line-height:1.5}
-.priority li .m{font-family:var(--num);font-size:12px;color:var(--ink2);white-space:nowrap}
+.verdict .lb{font-size:11px;letter-spacing:.16em;color:var(--copper);font-weight:700;padding-top:4px}
+.verdict p{font-size:14px;color:var(--ink);line-height:1.85}
+.verdict p b{font-weight:700}
 
-/* ---------- tiers ---------- */
-.tiers{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.tier{display:grid;grid-template-columns:112px 1fr 190px;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-.tier .lv b{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;display:block;letter-spacing:-.01em}
-.tier .lv b em{font-style:normal;font-size:11px;font-family:var(--num);color:var(--copper);letter-spacing:.1em;display:block;margin-bottom:2px}
-.tier .lv span{font-size:11.5px;color:var(--ink3)}
-.tier .body h4{font-size:13.5px;font-weight:700;margin-bottom:6px;line-height:1.55}
-.tier .body p{font-size:13px;color:var(--ink2);line-height:1.75}
-.tier .body p b{color:var(--ink);font-weight:500}
-.tier .side{font-size:12px;color:var(--ink3);border-left:1px solid var(--line2);padding-left:18px;line-height:1.7}
-.tier .side b{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink2);margin-bottom:4px;font-weight:500}
-
-table.thr{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border:1px solid var(--line);margin-top:34px}
-table.thr th{background:#f4f1ea;color:var(--ink2);font-weight:500;font-size:11px;letter-spacing:.08em;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-table.thr td{padding:11px 14px;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:top;line-height:1.65}
-table.thr td b{color:var(--ink);font-weight:500}
-table.thr .mono{color:var(--ink);white-space:nowrap}
-
-.tagx{display:inline-block;font-size:10.5px;letter-spacing:.08em;padding:1px 7px;margin-right:7px;border:1px solid;font-weight:700;vertical-align:1px}
-.tagx-crit{color:#fff;background:var(--red);border-color:var(--red)}
-.tagx-imp{color:var(--red);background:var(--red-soft);border-color:#e2bcb8}
-table.imp tr.key{background:#fdf8f1}
-table.imp tr.key .num{color:var(--red);font-size:14.5px}
 .endnote{margin-top:54px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}
 .endnote .enrow{font-size:12px;color:var(--ink3);line-height:1.85}
-.endnote b{display:inline-block;color:var(--ink2);margin-right:8px;font-weight:500;letter-spacing:.06em}footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
+.endnote b{display:inline-block;color:var(--ink2);margin-right:8px;font-weight:500;letter-spacing:.06em}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 44px}
 .footmeta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:11.5px;color:var(--ink3);letter-spacing:.04em;line-height:1.7}
 .footslogan{
   text-align:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line2);
@@ -261,15 +188,10 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
 }
 
 /* ---------- responsive ---------- */
-@media (max-width:1139px){
-  .tablewrap{overflow-x:auto}
-  table.main thead th{position:static}
-}@media (max-width:960px){
-  .prodgrid{grid-template-columns:1fr}
-  .chartgrid{grid-template-columns:1fr}
+@media (max-width:960px){
   .analysis{grid-template-columns:1fr}
-  .tier{grid-template-columns:1fr;gap:10px}
-  .tier .side{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:10px}
+  .tier{grid-template-columns:1fr;gap:12px}
+  .tier .side{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:12px}
 }
 @media (max-width:820px){
   .wrap{padding:0 18px}
@@ -277,73 +199,68 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
   .masthead{padding:34px 0 0}
   .factbar{grid-template-columns:repeat(2,1fr)}
   .factbar .cell{padding:14px 16px}
-  .factbar .v{font-size:22px}
+  .factbar .v{font-size:21px}
   .findings{grid-template-columns:1fr}
   .finding:nth-child(odd){border-right:0;padding-right:0}
   .finding:nth-child(even){padding-left:0}
   section{padding:44px 0 0}
-  .lead{font-size:13.5px}
-  footer{margin-top:48px}
+  .verdict{grid-template-columns:1fr;gap:6px}
 }
 /* table → cards on phones */
 @media (max-width:760px){
-  .tablewrap{border:0;background:transparent;overflow:visible}
-  table.main{min-width:0;display:block;font-size:13px}
+  .tablewrap{border:0;background:transparent}
+  table.main{display:block;font-size:13px;min-width:0}
   table.main thead{display:none}
   table.main tbody{display:block}
   table.main tbody tr{
     display:block;background:var(--card);border:1px solid var(--line);
-    margin-bottom:12px;padding:14px 15px 10px;
+    margin-bottom:12px;padding:14px 15px 8px;
   }
+  table.main tbody tr:hover{background:var(--card)}
   table.main tbody tr.cat{
     display:block;background:transparent;border:0;border-bottom:1px solid var(--line);
     margin:26px 0 10px;padding:0 0 7px;
   }
+  table.main tbody tr.cat:first-child{margin-top:6px}
   table.main tbody tr.cat td{display:block;padding:0;border:0;font-size:11px;letter-spacing:.2em}
   table.main tbody tr.cat td::before{content:none !important}
   table.main tbody td{
     display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-    padding:5px 0;border:0;text-align:right;
+    padding:6px 0;border:0;text-align:right;border-top:1px solid #f6f3ec;
   }
   table.main tbody td::before{
     flex:0 0 auto;font-size:11px;color:var(--ink4);letter-spacing:.1em;
     text-align:left;font-weight:400;
   }
   table.main tbody td:nth-child(1){
-    display:block;text-align:left;padding:0 0 9px;margin-bottom:6px;
-    border-bottom:1px dotted var(--line);
+    display:block;text-align:left;padding:0 0 9px;border-top:0;border-bottom:1px dotted var(--line);
   }
   table.main tbody td:nth-child(1)::before{content:none}
-  .tablewrap .name{font-size:14px;line-height:1.5}
-  .tablewrap .spec{font-size:11.5px;margin-top:3px}
+  .tablewrap .name{font-size:14px}
+  .tablewrap .spec{font-size:11.5px;margin-top:4px}
   table.main tbody td:nth-child(2)::before{content:"最新价"}
-  table.main tbody td:nth-child(3)::before{content:"周变动"}
-  table.main tbody td:nth-child(4)::before{content:"价格位置"}
-  table.main tbody td:nth-child(5)::before{content:"起订量"}
-  table.main tbody td:nth-child(6)::before{content:"主产地"}
-  table.main tbody td:nth-child(7)::before{content:"厂商类型"}
-  table.main tbody td:nth-child(8)::before{content:"数据来源"}
-  table.main tbody td:nth-child(9)::before{content:"频率"}
-  table.main tbody td:nth-child(2){padding:7px 0 6px;flex-wrap:wrap}
-  table.main tbody td:nth-child(2) .price{font-size:19px}
-  table.main tbody td:nth-child(2) .est{font-size:12px;margin-top:1px;flex:1 0 100%;text-align:right}
-  table.main tbody td:nth-child(n+3){border-top:1px solid #f6f3ec}
-  table.main tbody td:nth-child(n+3) .src{display:inline}
-  table.main tbody td:nth-child(n+3) .src b{display:inline;font-size:12px}
+  table.main tbody td:nth-child(3)::before{content:"取价日"}
+  table.main tbody td:nth-child(4)::before{content:"变化"}
+  table.main tbody td:nth-child(5)::before{content:"价格位置"}
+  table.main tbody td:nth-child(6)::before{content:"数据性质"}
+  table.main tbody td:nth-child(2){padding:10px 0 8px;flex-wrap:wrap}
+  table.main tbody td:nth-child(2) .price{font-size:18px}
+  table.main tbody td:nth-child(2) .sub2{font-size:11.5px;flex:1 0 100%;text-align:right}
+  table.main tbody td:nth-child(4) .chg{text-align:right}
+  table.main tbody td:nth-child(6) .src{text-align:right;max-width:62%}
+  table.main tbody td:nth-child(6) .src b{display:inline;font-size:12px}
   .tfoot{font-size:11px;padding:12px 14px;border:1px solid var(--line);background:#faf8f3}
-  .filters button{font-size:12px;padding:5px 11px}
+  .tier .lv b{font-size:18px}
 }
-
 @media print{
-  nav.top,.filters{display:none}
+  nav.top{display:none}
   body{background:#fff;font-size:11.5px}
   section{padding-top:26px;break-inside:avoid}
-  .tablewrap{overflow:visible;border-color:#ccc}
+  .tablewrap{border-color:#ccc}
   table.main{min-width:0;font-size:9.5px}
-  table.main thead th{position:static;font-size:8.5px;padding:5px 6px}
+  table.main thead th{font-size:8.5px;padding:5px 6px}
   table.main tbody td{padding:5px 6px}
-  .prod,.chartbox,.acard,.priority,.tier{break-inside:avoid}
-  video,svg{break-inside:avoid}
+  .acard,.tier,table.imp{break-inside:avoid}
   @page{margin:12mm}
 }
 </style>
@@ -354,12 +271,12 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
   <div class="inner">
     <div class="brand"><i></i><b>原材料实时价格分析</b></div>
     <a href="#s1">结论</a>
-    <a href="#s2">报价看板</a>
-    <a href="#s3">材料拆解</a>
-    <a href="#s4">传导测算</a>
-    <a href="#s5">趋势</a>
+    <a href="#s2">核心看板</a>
+    <a href="#s3">腰带三大件</a>
+    <a href="#s4">成本传导</a>
+    <a href="#s5">走势</a>
     <a href="#s6">跟踪节奏</a>
-    <button class="print" onclick="window.print()" title="打印 / 存为 PDF" aria-label="打印或存为 PDF">
+    <button class="print" onclick="window.print()" title="打印或存为 PDF" aria-label="打印或存为 PDF">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 9V3h12v6"></path>
         <path d="M6 18H4.5A1.5 1.5 0 0 1 3 16.5v-5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19.5 18H18"></path>
@@ -375,22 +292,20 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
     <div class="kicker"><i></i>Raw Material Real-time Price Analysis · No.01</div>
     <h1 class="title serif">原材料<em>实时</em>价格分析</h1>
     <div class="subline">
-      <span>数据基准日 2026-11-30（周一）</span><span class="sep">/</span>
+      <span>数据基准日 2026-11-30</span><span class="sep">/</span>
       <span>人民币含税参考价</span><span class="sep">/</span>
-      <span>7 条产品线 · 56 项物料</span><span class="sep">/</span>
+      <span>7 条产品线 · 16 项核心参数</span><span class="sep">/</span>
       <span>VD FIT产品团队</span>
     </div>
     <div class="rule"></div>
     <div class="hairline"></div>
 
     <div class="factbar">
-      <div class="cell"><span class="k">有公开基准价</span><span class="v">23</span><span class="u">项 · 日/周可取数（含 2 项折算价）</span></div>
-      <div class="cell"><span class="k">预估价待核</span><span class="v">33</span><span class="u">项 · 标注「预估」区间</span></div>
-      <div class="cell"><span class="k">同比最大涨幅</span><span class="v">+35.4%</span><span class="u">涤纶短纤 · 贴剂与包材</span></div>
-      <div class="cell"><span class="k">同比最大跌幅</span><span class="v">−38.5%</span><span class="u">白术 · 草本贴配方</span></div>
+      <div class="cell"><span class="k">本期跟踪</span><span class="v">16 项</span><span class="u">覆盖金属、塑料、硅胶、器件、纸</span></div>
+      <div class="cell"><span class="k">铜 月内</span><span class="v">−11.9%</span><span class="u">109,889 → 96,825 元/吨</span></div>
+      <div class="cell"><span class="k">ABS 同比</span><span class="v">+34.5%</span><span class="u">11,533 元/吨，仍在高位</span></div>
+      <div class="cell"><span class="k">MLCC 交期</span><span class="v">52 周</span><span class="u">原厂年内三轮调价</span></div>
     </div>
-
-    
   </header>
 
   <!-- ===== 01 ===== -->
@@ -404,43 +319,43 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
       <div class="finding">
         <span class="idx">01</span>
         <div>
-          <h3>铜价单日跳涨，但对单台成本影响不到一分钱<span class="tag t-up">+1.87% / 日</span></h3>
-          <p>电解铜 96,300 元/吨。但单台 V脸仪用铜（FPC 铜箔 + Type-C + 端子线 + PCBA 铜箔）合计约 3 克，<b>铜价涨 10% 也只影响 0.03 元/台</b>。这个数字真正的用途不是算成本，而是<b>挡回供应商以「铜价上涨」为由的调价函</b>。</p>
+          <h3>电子件是这一轮唯一确定的方向：涨、缺、交期长<span class="tag t-up">看涨</span></h3>
+          <p>MLCC 年内三轮调价，渠道现货部分料号翻 2–3 倍，交期最长 52 周；贴片电阻受白银一年近两倍上涨推动，0402–1206 厚膜累计 <b>+15% 至 +20%</b>；存储在 AI 算力拉动下，DRAM 合约价 2026 Q1 环比 <b>+93% 至 +98%</b>。这三项的共同点不是价格，是<b>能不能按时拿到货</b>。</p>
         </div>
       </div>
       <div class="finding">
         <span class="idx">02</span>
         <div>
-          <h3>涤纶同比 +35.4%，但对单贴成本影响约 1 分钱<span class="tag t-up">同比 +35.4%</span></h3>
-          <p>涤纶短纤 8,523 元/吨，是本期唯一两位数同比上涨的大宗项。草本贴单贴用布约 1.5 克，<b>全年涨幅传导到单贴不足 0.01 元</b>。它压的是包材厂的报价态度，不是我们的配方成本。</p>
+          <h3>铜在回落，它压的是腰带发热片<span class="tag t-down">月内 −11.9%</span></h3>
+          <p>电解铜 11 月从 109,889 一路跌到 96,825 元/吨，是今年少见的一段顺畅下跌。铜在腰带上的落点集中在<b>发热片的铜箔线路</b>，其次才是端子与线材；它跌，发热片报价就有下谈空间，但真正决定报价的仍是蚀刻加工费与良率。</p>
         </div>
       </div>
       <div class="finding">
         <span class="idx">03</span>
         <div>
-          <h3>中药材三年低位，是唯一可以「把钱花在升级上」的品类<span class="tag t-down">白术 −38.5%</span></h3>
-          <p>白术 8.00 元/kg（同比 −38.5%）、当归 33 元/kg（−37.7%）、艾叶 7.6–8.5 元/kg（−10.5%）、决明子 6.5 元/kg。单贴药材成本不足 0.15 元，降价空间有限，但<b>同样的钱可以换更高等级的料</b>，这是差异化最便宜的一次机会。</p>
+          <h3>塑料和纤维是「同比高位、环比回落」，不是低位<span class="tag t-up">ABS 同比 +34.5%</span></h3>
+          <p>ABS 11,533 元/吨、同比 <b>+34.5%</b>；涤纶短纤 8,606 元/吨、同比 <b>+36.5%</b>；LLDPE +36.0%、PET +45.1%。四条线一起指向单体与能源成本。<b>月内在跌，但同比还在高位</b>，按低位去备货会踩空。</p>
         </div>
       </div>
       <div class="finding">
         <span class="idx">04</span>
         <div>
-          <h3>电池下行，腰带电芯适合锁 2027 年固定价<span class="tag t-down">碳酸锂 一年新低</span></h3>
-          <p>电池级碳酸锂 85,500 元/吨，跌破一年低点；钴酸锂电芯 8.00 元/Ah（月 −1.84%）。VD17 PRO MAX 的 2500 mAh 电芯约 7.4 元/条，是单条最贵的电子件，<b>当前锁价可锁定约 0.7–1 元/条的确定性</b>。</p>
+          <h3>硅胶与白卡在一年低位，是少数能锁的品类<span class="tag t-down">一年低位</span></h3>
+          <p>有机硅 DMC 13,300 元/吨，月内 <b>−8.9%</b>，处一年区间（13,000–14,800）下沿；白卡纸 3,736.67 元/吨，是生意社一年区间的最低点。硅胶可以稳稳谈年框；白卡要抢在 12 月涨价函落地前把量锁掉。</p>
         </div>
       </div>
       <div class="finding">
         <span class="idx">05</span>
         <div>
-          <h3>塑料与硅胶同步低位，外壳与硅胶套可锁 6 个月<span class="tag t-down">低位</span></h3>
-          <p>ABS 11,600–12,000 元/吨（30 日偏低位）、有机硅 DMC 13,300 元/吨（一年低位）、硅胶生胶 14,000–14,500 元/吨。V脸仪 11 个注塑件与 2 个全透硅胶套的原料短期不会上行，<b>可锁价换账期，而不是等涨价再谈</b>。</p>
+          <h3>锂在年内低位，但不能直接折算成单条电芯成本<span class="tag t-down">现货 84,250 元/吨</span></h3>
+          <p>电池级碳酸锂现货 84,250 元/吨，较 5 月约 20 万元的高点回落近 <b>6 成</b>；期货主力在 8 万附近磨底。但锂只是电芯成本的一部分，正极、电解液、认证与订单量都在定价里，<b>锂价跌不等于电芯报价同步跌</b>。</p>
         </div>
       </div>
       <div class="finding">
         <span class="idx">06</span>
         <div>
-          <h3>成本杠杆不在大宗，在灯珠、包材与加工费<span class="tag t-flat">结构性判断</span></h3>
-          <p>腰带 36 颗灯珠，单颗差 0.10 元＝单条差 3.6 元，是铜价影响的 700 倍；护肤三线的包材占物料成本 54%–70%。<b>议价重心应放在灯珠、电芯、包材、注塑与冲压加工费。</b></p>
+          <h3>这一期的动作优先级：保供 &gt; 锁低位 &gt; 压金属<span class="tag t-flat">判断</span></h3>
+          <p>先解决电子件的料号与交期，再把硅胶、白卡的年度量锁掉，最后才是在铜、钢上逐月议价。顺序反了，省下来的是几毛钱，丢掉的是交付。</p>
         </div>
       </div>
     </div>
@@ -450,668 +365,159 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
   <section id="s2">
     <div class="sechead">
       <span class="no">02</span>
-      <h2 class="serif">实时报价看板</h2>
-      <span class="en">Price Board</span>
+      <h2 class="serif">核心参数看板</h2>
+      <span class="en">Core Materials</span>
     </div>
-    <div class="filters" id="filters">
-      <button class="on" data-cat="all">全部 56 项</button>
-      <button data-cat="plastic">塑料 · 金属 · 结构</button>
-      <button data-cat="elec">电子 · 芯片 · 电池</button>
-      <button data-cat="textile">纺织 · 贴剂</button>
-      <button data-cat="herb">中药</button>
-      <button data-cat="care">功效原料 · 包材</button>
-      <button data-cat="paper">纸品</button>
-    </div>
-
     <div class="tablewrap">
-      <table class="main" id="board">
+      <table class="main">
         <thead>
           <tr>
-            <th style="width:216px">物料 / 规格</th>
-            <th style="width:146px">最新价（元）</th>
-            <th style="width:86px">周变动</th>
-            <th style="width:112px">价格位置</th>
-            <th style="width:78px">起订量</th>
-            <th style="width:118px">主产地</th>
-            <th style="width:112px">厂商类型</th>
-            <th style="width:126px">数据来源</th>
-            <th style="width:46px">频率</th>
+            <th style="width:236px">物料 / 用途</th>
+            <th style="width:170px">最新价</th>
+            <th style="width:86px">取价日</th>
+            <th style="width:150px">变化</th>
+            <th style="width:96px">价格位置</th>
+            <th>数据性质</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="cat" data-cat="plastic"><td colspan="9">塑料 · 金属 · 结构</td></tr>
-          <tr data-cat="plastic">
-            <td><span class="name">ABS<span class="spec">通用注塑级 M347 / 750</span></span></td>
-            <td><span class="price">11,600–12,000<span class="unit">元/吨</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-low">30 日偏低位</span></td>
-            <td><span class="mono">≥1 t</span></td>
-            <td><span class="src">浙江余姚 / 上海</span></td>
-            <td><span class="src">贸易商 / 改性厂</span></td>
-            <td><span class="src"><b>生意社</b>ChemicalBook</span></td>
-            <td><span class="mono">日</span></td>
+          <tr class="cat"><td colspan="6">金属与电池</td></tr>
+          <tr>
+            <td><span class="name">电解铜 1#</span><span class="spec">发热片铜箔线路 / 端子线材 / 灯板走线</span></td>
+            <td><span class="price">96,825<span class="unit">元/吨</span></span><span class="sub2">长江 97,340 · 广东 96,035</span></td>
+            <td class="chg flat">11-30</td>
+            <td class="chg down">−11.9%<span>月内，11-03 为 109,889</span></td>
+            <td><span class="badge b-mid">高位回落</span></td>
+            <td class="src"><b>SMM 1# 电解铜均价</b>日频指数，可逐日追溯</td>
           </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">ABS+PC 合金抽粒<span class="spec">PC30/ABS70 米色遮光 · 面壳/中框</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 15–18 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">定制改性料</span></td>
-            <td><span class="mono">500 kg</span></td>
-            <td><span class="src">深圳 / 东莞</span></td>
-            <td><span class="src">改性抽粒厂</span></td>
-            <td><span class="src"><b>预估价</b>按 ABS/PC 配比推算</span></td>
-            <td><span class="mono">月</span></td>
+          <tr>
+            <td><span class="name">304 不锈钢</span><span class="spec">2.0mm 卷板 / 1.0mm 平板 · 钢片、卡扣、结构件</span></td>
+            <td><span class="price">13,912.5<span class="unit">元/吨</span></span><span class="sub2">无锡现货 14,100–14,800</span></td>
+            <td class="chg flat">11-30</td>
+            <td class="chg flat">±0.5%<span>周内窄幅</span></td>
+            <td><span class="badge b-mid">中位横盘</span></td>
+            <td class="src"><b>生意社不锈钢卷基准价</b>叠加无锡现货报价</td>
           </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">PC 透明料<span class="spec">全透透光支架 / 电镀装饰面板</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 15–19 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">牌号差异大</span></td>
-            <td><span class="mono">500 kg</span></td>
-            <td><span class="src">上海 / 广州</span></td>
-            <td><span class="src">进口牌号代理</span></td>
-            <td><span class="src"><b>预估价</b>通用注塑级推算</span></td>
-            <td><span class="mono">月</span></td>
+          <tr>
+            <td><span class="name">电池级碳酸锂</span><span class="spec">电芯正极原料 · 腰带与 V脸仪电池</span></td>
+            <td><span class="price">84,250<span class="unit">元/吨</span></span><span class="sub2">期货主力 8.0–8.3 万</span></td>
+            <td class="chg flat">11-27</td>
+            <td class="chg down">−58%<span>较 5 月约 20 万高点</span></td>
+            <td><span class="badge b-low">年内低位</span></td>
+            <td class="src"><b>MMLC 现货中间价</b>期货端参考广期所主力</td>
           </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">304 不锈钢<span class="spec">0.3 mm 冲压 · 6 片电极 + 转轴</span></span></td>
-            <td><span class="price">14,000<span class="unit">元/吨</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-mid">中位</span></td>
-            <td><span class="mono">≥1 t</span></td>
-            <td><span class="src">无锡 / 佛山</span></td>
-            <td><span class="src">钢厂代理</span></td>
-            <td><span class="src"><b>生意社</b>2.0mm 冷轧</span></td>
-            <td><span class="mono">日</span></td>
+          <tr>
+            <td><span class="name">聚合物电芯 2500mAh</span><span class="spec">3.7V 软包 · 腰带主供电、V脸仪内置电池</span></td>
+            <td><span class="price">7–14<span class="unit">元/只</span></span><span class="sub2">指数口径 8.00 元/Ah</span></td>
+            <td class="chg flat">11 月</td>
+            <td class="chg down">−1.84%<span>指数月度，11-11</span></td>
+            <td><span class="badge b-mid">中低位</span></td>
+            <td class="src"><b>1688 / 阿里现货挂牌</b>钴酸锂消费电芯指数取 TrendForce</td>
           </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">电解铜 1#<span class="spec">FPC 铜箔 / Type-C / 电极 / PCBA</span></span></td>
-            <td><span class="price">96,300<span class="unit">元/吨</span></span></td>
-            <td><span class="chg up">+1.87%</span></td>
-            <td><span class="badge b-mid">30 日区间偏低</span></td>
-            <td><span class="mono">≥1 t</span></td>
-            <td><span class="src">上海 / 广东</span></td>
-            <td><span class="src">冶炼厂 / 贸易商</span></td>
-            <td><span class="src"><b>SMM</b>国家统计局</span></td>
-            <td><span class="mono">日</span></td>
+
+          <tr class="cat"><td colspan="6">塑料 · 皮革 · 硅胶</td></tr>
+          <tr>
+            <td><span class="name">ABS</span><span class="spec">外壳、电池仓 · 腰带与 V脸仪注塑件</span></td>
+            <td><span class="price">11,533<span class="unit">元/吨</span></span><span class="sub2">PC 13,750 元/吨，同比 −1.2%</span></td>
+            <td class="chg flat">11-30</td>
+            <td class="chg up">+34.5%<span>同比；月内 −10.3%</span></td>
+            <td><span class="badge b-high">同比高位</span></td>
+            <td class="src"><b>生意社 ABS 基准价</b>日频，含同比口径</td>
           </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">有机硅 DMC<span class="spec">一级品 ≥99.5% · 硅胶上游</span></span></td>
-            <td><span class="price">13,300<span class="unit">元/吨</span></span></td>
-            <td><span class="chg flat">0.0%</span></td>
+          <tr>
+            <td><span class="name">PU 合成革 1.2mm</span><span class="spec">腰带外层、包边、内衬贴合</span></td>
+            <td><span class="price">13–27<span class="unit">元/米</span></span><span class="sub2">0.7mm 纳帕 8–13.5 元/米</span></td>
+            <td class="chg flat">11 月</td>
+            <td class="chg flat">按纹路分档<span>价差可达 2 倍</span></td>
+            <td><span class="badge b-na">按样报价</span></td>
+            <td class="src"><b>1688 / 阿里巴巴现货挂牌</b>整卷价，非大宗指数</td>
+          </tr>
+          <tr>
+            <td><span class="name">尼龙魔术贴</span><span class="spec">25–50mm · 腰带绑带、护具固定</span></td>
+            <td><span class="price">0.2–3<span class="unit">元/米</span></span><span class="sub2">25mm 通用 0.2–0.6，50mm 加厚 1.5–3</span></td>
+            <td class="chg flat">11 月</td>
+            <td class="chg up">原料 +36.5%<span>涤纶短纤 8,606 元/吨</span></td>
+            <td><span class="badge b-high">原料高位</span></td>
+            <td class="src"><b>1688 现货 + 生意社涤纶短纤</b>辅料看原料端</td>
+          </tr>
+          <tr>
+            <td><span class="name">有机硅 DMC</span><span class="spec">硅胶基料 · 透明硅胶套、贴肤软胶件</span></td>
+            <td><span class="price">13,300<span class="unit">元/吨</span></span><span class="sub2">一年区间 13,000–14,800</span></td>
+            <td class="chg flat">11-30</td>
+            <td class="chg down">−8.9%<span>月内，月初 14,600</span></td>
             <td><span class="badge b-low">一年低位</span></td>
-            <td><span class="mono">≥5 t</span></td>
-            <td><span class="src">山东 / 内蒙古</span></td>
-            <td><span class="src">单体厂</span></td>
-            <td><span class="src"><b>生意社</b>有机硅网</span></td>
-            <td><span class="mono">日</span></td>
+            <td class="src"><b>生意社 DMC 基准价</b>日频，一年低位判定</td>
           </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">硅胶生胶<span class="spec">新料生胶 · 混炼胶基料</span></span></td>
-            <td><span class="price">14,000–14,500<span class="unit">元/吨</span></span></td>
-            <td><span class="chg flat">0.0%</span></td>
+          <tr>
+            <td><span class="name">硅胶混炼胶 / 液态硅胶</span><span class="spec">硅胶套、贴肤软胶件、密封件</span></td>
+            <td><span class="price">17.5–52<span class="unit">元/kg</span></span><span class="sub2">混炼 17.5–26；LSR 23–52</span></td>
+            <td class="chg flat">11 月</td>
+            <td class="chg down">随 DMC 走弱<span>基料下行传导中</span></td>
             <td><span class="badge b-low">低位</span></td>
-            <td><span class="mono">≥1 t</span></td>
-            <td><span class="src">山东 / 江苏</span></td>
-            <td><span class="src">单体厂 / 混炼厂</span></td>
-            <td><span class="src"><b>有机硅网</b>生意社</span></td>
-            <td><span class="mono">日</span></td>
+            <td class="src"><b>1688 现货挂牌</b>信越 CHN-9600 报 35 元/kg</td>
           </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">全透液体硅胶<span class="spec">ZY-850A · 硬度 60±1 · 透光套</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 35–50 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">定制牌号</span></td>
-            <td><span class="mono">200 kg</span></td>
-            <td><span class="src">东莞</span></td>
-            <td><span class="src">硅胶制品厂</span></td>
-            <td><span class="src"><b>预估价</b>液态硅胶行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">PU 箱包革<span class="spec">1.2 mm · 腰带面层</span></span></td>
-            <td><span class="price">5.5–10<span class="unit">元/米</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-low">低位</span></td>
-            <td><span class="mono">300 码</span></td>
-            <td><span class="src">广东 / 浙江</span></td>
-            <td><span class="src">皮革厂</span></td>
-            <td><span class="src"><b>1688 工厂</b>批发价</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="plastic">
-            <td><span class="name">超纤合成革<span class="spec">0.65 mm 爆裂纹 · 高端面层</span></span></td>
-            <td><span class="price">12–28<span class="unit">元/码</span></span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">按纹路报价</span></td>
-            <td><span class="mono">1 码</span></td>
-            <td><span class="src">广东</span></td>
-            <td><span class="src">超纤厂</span></td>
-            <td><span class="src"><b>1688</b>批发价</span></td>
-            <td><span class="mono">周</span></td>
+          <tr>
+            <td><span class="name">导电硅胶</span><span class="spec">EMS 电极、导电触点、按键</span></td>
+            <td><span class="price">26.5–45<span class="unit">元/kg</span></span><span class="sub2">成型件 0.02–0.8 元/个</span></td>
+            <td class="chg flat">11 月</td>
+            <td class="chg down">基料低位<span>导电填料决定报价</span></td>
+            <td><span class="badge b-low">基料低位</span></td>
+            <td class="src"><b>1688 导电混炼胶</b>信越 KE-3801MU 报 45 元/kg</td>
           </tr>
 
-          <tr class="cat" data-cat="elec"><td colspan="9">电子 · 芯片 · 电池</td></tr>
-          <tr data-cat="elec">
-            <td><span class="name">主控芯片 MCU<span class="spec">FMD 辉芒微 QFN32 · 主控板</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 1.2–3.5 元/颗</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">国产替代充足</span></td>
-            <td><span class="mono">10K 颗</span></td>
-            <td><span class="src">深圳 / 上海</span></td>
-            <td><span class="src">芯片原厂 / 代理</span></td>
-            <td><span class="src"><b>预估价</b>国产 8 位 MCU 行情</span></td>
-            <td><span class="mono">月</span></td>
+          <tr class="cat"><td colspan="6">电子件与纸</td></tr>
+          <tr>
+            <td><span class="name">LED 灯珠</span><span class="spec">2835 单色红光 / 3535 大功率 · 腰带灯板、V脸仪光源</span></td>
+            <td><span class="price">0.03–1.4<span class="unit">元/颗</span></span><span class="sub2">2835 单色 0.03–0.09；3535 大功率 0.7–1.4</span></td>
+            <td class="chg flat">11 月</td>
+            <td class="chg flat">单价稳定<span>1K–5K 起订</span></td>
+            <td><span class="badge b-low">稳</span></td>
+            <td class="src"><b>1688 / 阿里现货</b>三安、晶元芯片料号价差大</td>
           </tr>
-          <tr data-cat="elec">
-            <td><span class="name">电源管理 IC<span class="spec">朗瑞 SOT-23-5 充电IC / MOS 驱动</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.25–0.80 元/颗</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">现货充足</span></td>
-            <td><span class="mono">10K 颗</span></td>
-            <td><span class="src">深圳 / 江苏</span></td>
-            <td><span class="src">芯片原厂 / 代理</span></td>
-            <td><span class="src"><b>预估价</b>SOT-23 封装行情</span></td>
-            <td><span class="mono">月</span></td>
+          <tr>
+            <td><span class="name">贴片电阻 0402/0603</span><span class="spec">厚膜 · 主控板、灯板</span></td>
+            <td><span class="price">+10% 至 +20%</span><span class="sub2">2026 年累计涨幅（原厂口径）</span></td>
+            <td class="chg flat">年内</td>
+            <td class="chg up">+15% 至 +20%<span>国巨自 2 月 1 日起</span></td>
+            <td><span class="badge b-high">上涨</span></td>
+            <td class="src"><b>原厂涨价函与行业报道</b>白银一年涨近两倍，占成本 35–40%</td>
           </tr>
-          <tr data-cat="elec">
-            <td><span class="name">存储芯片<span class="spec">EEPROM 24C02 / 小容量 Flash · 参数存储</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.15–0.60 元/颗</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-low">长期低位</span></td>
-            <td><span class="mono">10K 颗</span></td>
-            <td><span class="src">深圳 / 无锡</span></td>
-            <td><span class="src">芯片原厂 / 代理</span></td>
-            <td><span class="src"><b>预估价</b>小容量存储行情</span></td>
-            <td><span class="mono">季</span></td>
+          <tr>
+            <td><span class="name">贴片电容 MLCC</span><span class="spec">0402/0603 X7R · 主控板、灯板</span></td>
+            <td><span class="price">三轮调价</span><span class="sub2">紧缺料号现货翻 2–3 倍</span></td>
+            <td class="chg flat">年内</td>
+            <td class="chg up">+30% 至 +50%<span>国巨 7 月全系约 +50%</span></td>
+            <td><span class="badge b-high">缺货 + 上涨</span></td>
+            <td class="src"><b>原厂调价 + 交期数据</b>三星电机 8 月全品类 +30%，交期 52 周</td>
           </tr>
-          <tr data-cat="elec">
-            <td><span class="name">贴片电阻<span class="spec">0402 / 0603 / 1206 · 三星·国巨·风华</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 1.5–4 元/千只</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-low">长期低位</span></td>
-            <td><span class="mono">1 万只</span></td>
-            <td><span class="src">江苏 / 广东</span></td>
-            <td><span class="src">原厂 / 代理商</span></td>
-            <td><span class="src"><b>预估价</b>被动元件行情</span></td>
-            <td><span class="mono">季</span></td>
+          <tr>
+            <td><span class="name">存储 EEPROM / Flash</span><span class="spec">参数存储、固件 · 主控板</span></td>
+            <td><span class="price">待季度报价</span><span class="sub2">小容量贴片，按代理季度价</span></td>
+            <td class="chg flat">季度</td>
+            <td class="chg up">DRAM Q1 +93~98%<span>环比，Q2 +58~63%</span></td>
+            <td><span class="badge b-high">大幅上涨</span></td>
+            <td class="src"><b>TrendForce 合约价</b>DDR5 16GB 现货一年最高 +627%</td>
           </tr>
-          <tr data-cat="elec">
-            <td><span class="name">贴片电容 MLCC<span class="spec">0402 / 0603 · X7R · 三星·国巨·风华</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 3–20 元/千只</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-low">低位（大容量除外）</span></td>
-            <td><span class="mono">1 万只</span></td>
-            <td><span class="src">江苏 / 广东</span></td>
-            <td><span class="src">原厂 / 代理商</span></td>
-            <td><span class="src"><b>预估价</b>MLCC 现货行情</span></td>
-            <td><span class="mono">季</span></td>
+          <tr>
+            <td><span class="name">PCB / FPC</span><span class="spec">主控板、灯板、按键板</span></td>
+            <td><span class="price">按板厂核价</span><span class="sub2">层数、面积、工艺决定单价</span></td>
+            <td class="chg flat">按月</td>
+            <td class="chg up">跟铜与覆铜板<span>铜跌则下谈有据</span></td>
+            <td><span class="badge b-mid">跟涨</span></td>
+            <td class="src"><b>板厂报价</b>覆铜板随铜价传导，无公开统一指数</td>
           </tr>
-          <tr data-cat="elec">
-            <td><span class="name">PCB 线路板<span class="spec">双面 FR4 1.0mm · 主控 82×34 / 转接 24×33</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 1.5–3.5 元/片</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">1K 起量价</span></td>
-            <td><span class="mono">1K 片</span></td>
-            <td><span class="src">深圳 / 江西</span></td>
-            <td><span class="src">板厂（嘉立创等）</span></td>
-            <td><span class="src"><b>预估价</b>双面板量产价</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">LED 3528 四芯<span class="spec">660/590/460 + 红外 · 三安芯片</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.15–0.30 元/颗</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">定制封装</span></td>
-            <td><span class="mono">10K 颗</span></td>
-            <td><span class="src">深圳</span></td>
-            <td><span class="src">封装厂（宝星源等）</span></td>
-            <td><span class="src"><b>预估价</b>四芯封装推算</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">LED 2835 单色<span class="spec">红光/蓝光/红外 · 参考基准价</span></span></td>
-            <td><span class="price">0.02–0.06<span class="unit">元/颗</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-low">长期低位</span></td>
-            <td><span class="mono">1K 颗</span></td>
-            <td><span class="src">深圳 / 东莞</span></td>
-            <td><span class="src">封装厂</span></td>
-            <td><span class="src"><b>1688 工厂</b>批发价</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">聚合物电芯 802040<span class="spec">650 mAh / 3.7V · V脸仪</span></span></td>
-            <td><span class="price">约 5.2<span class="unit">元/只</span></span><span class="est">按 8 元/Ah 折算</span></td>
-            <td><span class="chg down">随行下移</span></td>
-            <td><span class="badge b-low">低位</span></td>
-            <td><span class="mono">5K 只</span></td>
-            <td><span class="src">惠州 / 深圳</span></td>
-            <td><span class="src">电芯厂 / pack 厂</span></td>
-            <td><span class="src"><b>折算价</b>TrendForce 电芯指数</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">聚合物电芯 2500 mAh<span class="spec">腰带主机 · 9.25 Wh</span></span></td>
-            <td><span class="price">约 7.4<span class="unit">元/条</span></span><span class="est">按 0.80 元/Wh 折算</span></td>
-            <td><span class="chg down">随行下移</span></td>
-            <td><span class="badge b-low">低位</span></td>
-            <td><span class="mono">5K 只</span></td>
-            <td><span class="src">广东 / 江苏</span></td>
-            <td><span class="src">电芯厂</span></td>
-            <td><span class="src"><b>折算价</b>软包三元行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">钴酸锂电芯<span class="spec">消费型 · 小容量基准</span></span></td>
-            <td><span class="price">8.00<span class="unit">元/Ah</span></span></td>
-            <td><span class="chg down">−1.84%<span class="unit">/月</span></span></td>
-            <td><span class="badge b-low">低位</span></td>
-            <td><span class="mono">5K 只</span></td>
-            <td><span class="src">广东 / 江苏</span></td>
-            <td><span class="src">电芯厂</span></td>
-            <td><span class="src"><b>TrendForce</b>月更</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">碳酸锂 电池级<span class="spec">99.5% · 电芯成本先行指标</span></span></td>
-            <td><span class="price">85,500<span class="unit">元/吨</span></span></td>
-            <td><span class="chg down">−6.6%</span></td>
-            <td><span class="badge b-low">一年新低</span></td>
-            <td><span class="mono">≥1 t</span></td>
-            <td><span class="src">江西 / 青海 / 四川</span></td>
-            <td><span class="src">锂盐厂</span></td>
-            <td><span class="src"><b>生意社</b>基准价</span></td>
-            <td><span class="mono">日</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">主控 PCBA<span class="spec">贴片 + 插件 + 测试 · 含全部电子料</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 8–13 元/片</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">外协定制品</span></td>
-            <td><span class="mono">1K 套</span></td>
-            <td><span class="src">深圳 / 东莞</span></td>
-            <td><span class="src">EMS 代工厂</span></td>
-            <td><span class="src"><b>预估价</b>按元件 BOM 叠加</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">FPC 灯板<span class="spec">单面灯板贴膜 18 mm · 两侧</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 3–6 元/套</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品（不含灯珠）</span></td>
-            <td><span class="mono">1K 套</span></td>
-            <td><span class="src">佛山</span></td>
-            <td><span class="src">线路板厂</span></td>
-            <td><span class="src"><b>预估价</b>FPC 量产价</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">震动马达 1027<span class="spec">扁平 · 3.7V / 8000 rpm · 2 只</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.70–1.20 元/只</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品</span></td>
-            <td><span class="mono">10K 只</span></td>
-            <td><span class="src">深圳</span></td>
-            <td><span class="src">马达厂</span></td>
-            <td><span class="src"><b>预估价</b>扁平马达行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">PI 发热片<span class="spec">12 Ω / 100K · 左右各 1 片</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 1.2–2.5 元/片</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">定制</span></td>
-            <td><span class="mono">10K 片</span></td>
-            <td><span class="src">深圳</span></td>
-            <td><span class="src">发热膜厂</span></td>
-            <td><span class="src"><b>预估价</b>PI 发热膜行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="elec">
-            <td><span class="name">FFC 软排线 / 端子线<span class="spec">16P 1.0 · UL1571 30#</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.3–0.9 元/条</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品</span></td>
-            <td><span class="mono">10K 条</span></td>
-            <td><span class="src">惠州 / 深圳</span></td>
-            <td><span class="src">线材厂</span></td>
-            <td><span class="src"><b>预估价</b>线束行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-
-          <tr class="cat" data-cat="textile"><td colspan="9">纺织 · 贴剂</td></tr>
-          <tr data-cat="textile">
-            <td><span class="name">涤纶短纤<span class="spec">1.56dtex×38mm · 无纺布上游</span></span></td>
-            <td><span class="price">8,523<span class="unit">元/吨</span></span></td>
-            <td><span class="chg up">+1.46%</span></td>
-            <td><span class="badge b-high">同比 +35.4%</span></td>
-            <td><span class="mono">≥10 t</span></td>
-            <td><span class="src">江苏 / 浙江</span></td>
-            <td><span class="src">化纤厂</span></td>
-            <td><span class="src"><b>生意社</b>基准价</span></td>
-            <td><span class="mono">日</span></td>
-          </tr>
-          <tr data-cat="textile">
-            <td><span class="name">水刺无纺布<span class="spec">粘胶/涤纶 · 贴剂基材</span></span></td>
-            <td><span class="price">16.8<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-mid">中位</span></td>
-            <td><span class="mono">1,000 kg</span></td>
-            <td><span class="src">浙江 / 山东</span></td>
-            <td><span class="src">无纺布厂</span></td>
-            <td><span class="src"><b>1688</b>批发价</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="textile">
-            <td><span class="name">医用压敏胶<span class="spec">热熔 / 丙烯酸酯 · 低致敏</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 20–35 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">定制配方</span></td>
-            <td><span class="mono">200 kg</span></td>
-            <td><span class="src">江苏 / 广东</span></td>
-            <td><span class="src">胶粘剂厂</span></td>
-            <td><span class="src"><b>预估价</b>医用压敏胶行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="textile">
-            <td><span class="name">离型纸 / PET 离型膜<span class="spec">贴剂保护层</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 8–15 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品</span></td>
-            <td><span class="mono">500 kg</span></td>
-            <td><span class="src">浙江 / 江苏</span></td>
-            <td><span class="src">涂布厂</span></td>
-            <td><span class="src"><b>预估价</b>离型材料行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="textile">
-            <td><span class="name">PU 背衬膜<span class="spec">防水外层 · 0.02–0.03 mm</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 15–28 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品</span></td>
-            <td><span class="mono">500 kg</span></td>
-            <td><span class="src">浙江 / 广东</span></td>
-            <td><span class="src">膜材厂</span></td>
-            <td><span class="src"><b>预估价</b>PU 薄膜行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="textile">
-            <td><span class="name">魔术贴 / 织带<span class="spec">腰带固定与包边</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.5–1.5 元/米</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">辅料</span></td>
-            <td><span class="mono">1,000 m</span></td>
-            <td><span class="src">浙江</span></td>
-            <td><span class="src">辅料厂</span></td>
-            <td><span class="src"><b>预估价</b>织带辅料行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="textile">
-            <td><span class="name">铝箔袋<span class="spec">贴剂/面膜 · 三层复合</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.18–0.35 元/只</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">随铝价联动</span></td>
-            <td><span class="mono">50K 只</span></td>
-            <td><span class="src">浙江 / 广东</span></td>
-            <td><span class="src">软包厂</span></td>
-            <td><span class="src"><b>预估价</b>复合袋行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-
-          <tr class="cat" data-cat="herb"><td colspan="9">中药</td></tr>
-          <tr data-cat="herb">
-            <td><span class="name">艾叶<span class="spec">统货 · 草本贴主料 + 噗噗丸</span></span></td>
-            <td><span class="price">7.60–8.50<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">0.0%</span></td>
-            <td><span class="badge b-low">同比 −10.5%</span></td>
-            <td><span class="mono">100 kg</span></td>
-            <td><span class="src">河南 / 湖北蕲春</span></td>
-            <td><span class="src">合作社 / 药材市场</span></td>
-            <td><span class="src"><b>天地网</b>康美</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">决明子<span class="spec">统货 · 润肠通便组方</span></span></td>
-            <td><span class="price">6.50<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">0.0%</span></td>
-            <td><span class="badge b-mid">三年低位持平</span></td>
-            <td><span class="mono">100 kg</span></td>
-            <td><span class="src">河南 / 安徽</span></td>
-            <td><span class="src">药材市场</span></td>
-            <td><span class="src"><b>天地网</b>日报价</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">白术<span class="spec">统个 · 健脾祛湿组方</span></span></td>
-            <td><span class="price">8.00<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">0.0%</span></td>
-            <td><span class="badge b-low">同比 −38.5%</span></td>
-            <td><span class="mono">100 kg</span></td>
-            <td><span class="src">浙江 / 安徽</span></td>
-            <td><span class="src">药材市场</span></td>
-            <td><span class="src"><b>天地网</b>日报价</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">黄芪<span class="spec">药厂毛芪 9–11 · 净芪 12–15</span></span></td>
-            <td><span class="price">9–15<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-mid">中低位</span></td>
-            <td><span class="mono">100 kg</span></td>
-            <td><span class="src">甘肃 / 内蒙古</span></td>
-            <td><span class="src">产地加工户</span></td>
-            <td><span class="src"><b>首阳市场</b>行情</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">红花<span class="spec">统货 · 活血组方</span></span></td>
-            <td><span class="price">90.00<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">0.0%</span></td>
-            <td><span class="badge b-low">同比 −5.3%</span></td>
-            <td><span class="mono">50 kg</span></td>
-            <td><span class="src">新疆 / 云南</span></td>
-            <td><span class="src">药材市场</span></td>
-            <td><span class="src"><b>天地网</b>日报价</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">当归<span class="spec">统货 · 甘肃岷县</span></span></td>
-            <td><span class="price">33.00<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">0.0%</span></td>
-            <td><span class="badge b-low">同比 −37.7%</span></td>
-            <td><span class="mono">100 kg</span></td>
-            <td><span class="src">甘肃岷县</span></td>
-            <td><span class="src">药材市场</span></td>
-            <td><span class="src"><b>康美中药网</b></span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">泽泻 / 茯苓 / 干姜 / 荷叶 / 栀子<span class="spec">组方辅料 · 小批量多味</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 8–25 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">按批次</span></td>
-            <td><span class="mono">50 kg</span></td>
-            <td><span class="src">四川 / 福建 / 山东</span></td>
-            <td><span class="src">药材市场</span></td>
-            <td><span class="src"><b>预估价</b>天地网单味均价</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">桂圆 / 花椒<span class="spec">噗噗丸 · 温热组方</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 25–60 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">食药同源</span></td>
-            <td><span class="mono">50 kg</span></td>
-            <td><span class="src">广西 / 四川</span></td>
-            <td><span class="src">批发市场</span></td>
-            <td><span class="src"><b>预估价</b>批发市场行情</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="herb">
-            <td><span class="name">咖啡因<span class="spec">化妆品级 · 外用促循环</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 70–120 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">精细化工</span></td>
-            <td><span class="mono">25 kg</span></td>
-            <td><span class="src">山东 / 湖北</span></td>
-            <td><span class="src">原料厂</span></td>
-            <td><span class="src"><b>预估价</b>化妆品级行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-
-          <tr class="cat" data-cat="care"><td colspan="9">功效原料 · 包材</td></tr>
-          <tr data-cat="care">
-            <td><span class="name">透明质酸钠<span class="spec">化妆品级 · 常规分子量</span></span></td>
-            <td><span class="price">900–1,500<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-mid">平稳</span></td>
-            <td><span class="mono">1 kg</span></td>
-            <td><span class="src">山东（福瑞达/华熙）</span></td>
-            <td><span class="src">原料厂</span></td>
-            <td><span class="src"><b>1688 / 阿里</b></span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">甘油<span class="spec">99.5% · 化妆品级</span></span></td>
-            <td><span class="price">8,500–9,800<span class="unit">元/吨</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-mid">中低位</span></td>
-            <td><span class="mono">≥1 t</span></td>
-            <td><span class="src">山东 / 印尼进口</span></td>
-            <td><span class="src">贸易商 / 皂化厂</span></td>
-            <td><span class="src"><b>生意社</b>ChemicalBook</span></td>
-            <td><span class="mono">日</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">卡波姆 940<span class="spec">增稠剂 · 凝胶骨架</span></span></td>
-            <td><span class="price">106–292<span class="unit">元/kg</span></span></td>
-            <td><span class="chg flat">持平</span></td>
-            <td><span class="badge b-mid">平稳</span></td>
-            <td><span class="mono">20 kg</span></td>
-            <td><span class="src">陕西 / 深圳</span></td>
-            <td><span class="src">原料商</span></td>
-            <td><span class="src"><b>阿里 / 1688</b></span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">丁二醇 / 双甘油<span class="spec">保湿与溶剂 · 进口为主</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 12–18 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">随汇率</span></td>
-            <td><span class="mono">200 kg</span></td>
-            <td><span class="src">美国 / 马来西亚</span></td>
-            <td><span class="src">进口代理</span></td>
-            <td><span class="src"><b>预估价</b>多元醇行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">四重胜肽 / DNA 钠<span class="spec">次抛精华核心活性物</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 3,000–12,000 元/kg</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">按肽种差异极大</span></td>
-            <td><span class="mono">1 kg</span></td>
-            <td><span class="src">上海 / 山东</span></td>
-            <td><span class="src">活性物原料厂</span></td>
-            <td><span class="src"><b>预估价</b>肽类原料区间</span></td>
-            <td><span class="mono">季</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">软管 + 金盖<span class="spec">100 g · 玻尿酸精华凝露</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.90–1.60 元/套</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品</span></td>
-            <td><span class="mono">10K 套</span></td>
-            <td><span class="src">浙江 / 广东</span></td>
-            <td><span class="src">包材厂</span></td>
-            <td><span class="src"><b>预估价</b>铝塑管行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">BFS 次抛瓶<span class="spec">1–1.5 mL · 吹灌封一体</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.15–0.30 元/只</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品</span></td>
-            <td><span class="mono">100K 只</span></td>
-            <td><span class="src">浙江 / 江苏</span></td>
-            <td><span class="src">包材厂</span></td>
-            <td><span class="src"><b>预估价</b>BFS 量产价</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">喷雾瓶 + 泵头<span class="spec">细雾喷头 · 紧致喷雾</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 1.5–3.0 元/套</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">制成品</span></td>
-            <td><span class="mono">10K 套</span></td>
-            <td><span class="src">浙江 / 广东</span></td>
-            <td><span class="src">包材厂</span></td>
-            <td><span class="src"><b>预估价</b>细雾泵头行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">彩盒 / 说明书<span class="spec">仪器套装 4–8 元 · 护肤单盒 0.8–1.5 元</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.8–8 元/套</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">随纸价联动</span></td>
-            <td><span class="mono">5K 套</span></td>
-            <td><span class="src">广东 / 浙江</span></td>
-            <td><span class="src">印刷厂</span></td>
-            <td><span class="src"><b>预估价</b>精品盒行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-          <tr data-cat="care">
-            <td><span class="name">EVA / 遮光棉 / 背胶<span class="spec">内部缓冲与遮光</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 0.2–0.8 元/套</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">辅料</span></td>
-            <td><span class="mono">1,000 套</span></td>
-            <td><span class="src">深圳 / 东莞</span></td>
-            <td><span class="src">模切厂</span></td>
-            <td><span class="src"><b>预估价</b>模切辅料行情</span></td>
-            <td><span class="mono">月</span></td>
-          </tr>
-
-          <tr class="cat" data-cat="paper"><td colspan="9">纸品</td></tr>
-          <tr data-cat="paper">
-            <td><span class="name">白卡纸<span class="spec">350 g · 彩盒面纸</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 5,200–6,500 元/吨</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-mid">中低位</span></td>
-            <td><span class="mono">≥5 t</span></td>
-            <td><span class="src">山东 / 广东</span></td>
-            <td><span class="src">纸厂 / 纸贸</span></td>
-            <td><span class="src"><b>预估价</b>白卡纸行情</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="paper">
-            <td><span class="name">瓦楞纸板<span class="spec">三层 E 楞 · 外箱</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 2,600–3,200 元/吨</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-mid">中低位</span></td>
-            <td><span class="mono">≥5 t</span></td>
-            <td><span class="src">广东 / 浙江</span></td>
-            <td><span class="src">纸箱厂</span></td>
-            <td><span class="src"><b>预估价</b>瓦楞纸行情</span></td>
-            <td><span class="mono">周</span></td>
-          </tr>
-          <tr data-cat="paper">
-            <td><span class="name">纸浆（针叶浆）<span class="spec">纸价先行指标 · 外盘美元报价</span></span></td>
-            <td><span class="price" style="color:#a3acb4">待询价</span><span class="est">预估 650–780 美元/吨</span></td>
-            <td><span class="chg flat">—</span></td>
-            <td><span class="badge b-na">随汇率与船期</span></td>
-            <td><span class="mono">≥100 t</span></td>
-            <td><span class="src">加拿大 / 智利</span></td>
-            <td><span class="src">浆厂 / 进口商</span></td>
-            <td><span class="src"><b>预估价</b>针叶浆外盘</span></td>
-            <td><span class="mono">周</span></td>
+          <tr>
+            <td><span class="name">白卡纸 230–400g</span><span class="spec">彩盒、说明书、内托</span></td>
+            <td><span class="price">3,736.67<span class="unit">元/吨</span></span><span class="sub2">一年区间 3,736.67–4,386.67</span></td>
+            <td class="chg flat">11-30</td>
+            <td class="chg down">−3.35%<span>月内；同比约 −19%</span></td>
+            <td><span class="badge b-low">一年低位</span></td>
+            <td class="src"><b>生意社白卡纸基准价</b>12 月纸厂提涨 100 元/吨</td>
           </tr>
         </tbody>
       </table>
       <div class="tfoot">
-        <span><b>价格位置</b>＝现价在近 30 日或近一年区间中的相对高低</span>
-        <span><b>预估</b>＝量级推算，非报价，需供应商核实</span>
-        <span><b>未含</b>：运费、账期、税点、牌号溢价</span>
+        <span><b>口径提示</b> 表中「指数」为日频公开基准价，「现货挂牌」为平台整卷/整只价，「原厂调价」为公告幅度，三者不可直接横向比较。</span>
       </div>
     </div>
   </section>
@@ -1120,412 +526,136 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
   <section id="s3">
     <div class="sechead">
       <span class="no">03</span>
-      <h2 class="serif">七条产品线的物料拆解</h2>
-      <span class="en">BOM Breakdown</span>
+      <h2 class="serif">腰带三大件：发热片、PU 革、电池</h2>
+      <span class="en">Belt BOM Focus</span>
     </div>
-    <div class="prodgrid">
-
-      <div class="prod">
-        <div class="ph"><span class="n">P1</span><h3>EMS 光塑 V 脸仪</h3><span class="lv">VF6.0 · 仪器类</span></div>
-        <div class="pb">
-          <div class="tags">
-            <span class="hot">ABS+PC 抽粒</span><span>全透 PC</span><span>304 不锈钢 0.3mm</span>
-            <span class="hot">全透硅胶 ZY-850A</span><span>3528 四芯灯珠</span><span>650 mAh 电芯</span>
-            <span>PI 发热片</span><span>FPC 灯板</span>
-          </div>
-          <table class="mini">
-            <thead><tr><th>材料</th><th>规格 · 用量</th><th>占物料成本</th></tr></thead>
-            <tbody>
-              <tr><td>PCBA 主控 + 转接板</td><td>FMD QFN32 · 2 片</td><td class="mono">约 26%</td></tr>
-              <tr><td>外壳注塑件</td><td>PC30/ABS70 · 11 件</td><td class="mono">约 14%</td></tr>
-              <tr><td>304 不锈钢电极与转轴</td><td>0.3 mm · 7 件</td><td class="mono">约 12%</td></tr>
-              <tr><td>全透硅胶套 + 按键垫</td><td>ZY-850A · 3 件</td><td class="mono">约 8%</td></tr>
-              <tr><td>LED 3528 四芯 + FPC 灯板</td><td>双面 · 多波长</td><td class="mono">约 8%</td></tr>
-              <tr><td>聚合物电芯 802040</td><td>650 mAh / 3.7V</td><td class="mono">约 8%</td></tr>
-              <tr><td>马达 / 发热片 / 线材</td><td>2 只马达 · 2 片发热</td><td class="mono">约 6%</td></tr>
-              <tr><td>包装（盒 / 袋 / 卡）</td><td>1 套 · 9 件</td><td class="mono">约 18%</td></tr>
-            </tbody>
-          </table>
-          <div class="bar">
-            <i style="width:26%;background:#2a4a6d"></i><i style="width:14%;background:#9c5628"></i>
-            <i style="width:12%;background:#8a9aa6"></i><i style="width:8%;background:#b8860b"></i>
-            <i style="width:8%;background:#2b6a51"></i><i style="width:8%;background:#3f6b8f"></i>
-            <i style="width:6%;background:#c9c2b4"></i><i style="width:18%;background:#dcd5c7"></i>
-          </div>
-          <div class="barlist"><span><b>■</b> PCBA</span><span><b>■</b> 注塑</span><span><b>■</b> 五金</span><span><b>■</b> 硅胶</span><span><b>■</b> 灯珠</span><span><b>■</b> 电芯</span><span><b>■</b> 机电</span><span><b>■</b> 包装</span></div>
-          <div class="pdnote">盯什么：<b>6 片不锈钢电极的冲压加工费远高于材料费</b>（0.3 mm 料，材料不足 0.3 元/台）；全透硅胶套与抽粒遮光料属定制料，可借 DMC 低位锁价。</div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="lv"><b><em>01 / HEATER</em>发热片</b><span>PI 蚀刻 / 石墨烯碳膜</span></div>
+        <div class="body">
+          <p>PI 蚀刻发热片小尺寸报价 <b>2.5–6.8 元/片</b>（10 片至数百片起），石墨烯护腰发热片 <b>6–12.5 元/片</b>（500 片起），均为一对一定制，打样与蚀刻模具另计。</p>
+          <p>成本结构里，铜箔线路是唯一<b>每天随行情变</b>的项，其余是 PI 膜、蚀刻药水、加工费与良率分摊。谈价时要把「铜价联动」和「加工费」拆成两行，否则每次铜涨都被整体抬价。</p>
         </div>
+        <div class="side"><b>单条估算</b><span class="big">3–10 元</span>含铜箔、基材与加工分摊<br><b>谈价抓手</b>按铜价月度联动，加工费年度锁定</div>
       </div>
-
-      <div class="prod">
-        <div class="ph"><span class="n">P2</span><h3>EMS 全燃红蓝光美塑仪</h3><span class="lv">VD17 PRO MAX · 腰带</span></div>
-        <div class="pb">
-          <div class="tags">
-            <span class="hot">36 颗红蓝光灯珠</span><span class="hot">2500 mAh 电芯</span><span>ABS + PU</span>
-            <span>导电电极</span><span>Type-C</span><span>魔术贴 / 织带</span>
-          </div>
-          <table class="mini">
-            <thead><tr><th>材料</th><th>规格 · 用量</th><th>占物料成本</th></tr></thead>
-            <tbody>
-              <tr><td>主控 PCBA + EMS 模块</td><td>45 档 · 8 模式</td><td class="mono">约 20%</td></tr>
-              <tr><td>电芯</td><td>2500 mAh / 7W</td><td class="mono">约 16%</td></tr>
-              <tr><td>ABS 主机壳 + PU 面层</td><td>1180×170 mm</td><td class="mono">约 14%</td></tr>
-              <tr><td>导电电极 / 导电布</td><td>2 片 · EMS 输出</td><td class="mono">约 12%</td></tr>
-              <tr><td>红蓝光灯珠</td><td>36 颗 · 660/460 nm</td><td class="mono">约 10%</td></tr>
-              <tr><td>魔术贴 / 织带 / 包边</td><td>1 套</td><td class="mono">约 10%</td></tr>
-              <tr><td>发热膜 / 线材 / 接口</td><td>3 档热敷 · Type-C</td><td class="mono">约 8%</td></tr>
-              <tr><td>包装</td><td>1 套</td><td class="mono">约 10%</td></tr>
-            </tbody>
-          </table>
-          <div class="bar">
-            <i style="width:20%;background:#2a4a6d"></i><i style="width:16%;background:#3f6b8f"></i>
-            <i style="width:14%;background:#9c5628"></i><i style="width:12%;background:#b8860b"></i>
-            <i style="width:10%;background:#2b6a51"></i><i style="width:10%;background:#8a9aa6"></i>
-            <i style="width:8%;background:#c9c2b4"></i><i style="width:10%;background:#dcd5c7"></i>
-          </div>
-          <div class="barlist"><span><b>■</b> PCBA</span><span><b>■</b> 电芯</span><span><b>■</b> 结构</span><span><b>■</b> 电极</span><span><b>■</b> 灯珠</span><span><b>■</b> 辅料</span><span><b>■</b> 发热</span><span><b>■</b> 包装</span></div>
-          <div class="pdnote">盯什么：<b>36 颗灯珠是最灵敏的成本项</b>——单颗差 0.10 元，单条差 3.6 元；2500 mAh 电芯约 7.4 元/条，已在下行通道，适合谈年度固定价。</div>
+      <div class="tier">
+        <div class="lv"><b><em>02 / LEATHER</em>PU 革</b><span>1.2mm 箱包革 / 复合底布</span></div>
+        <div class="body">
+          <p>11 月平台整卷挂牌 <b>13–27 元/米</b>，0.7mm 纳帕纹下探到 <b>8–13.5 元/米</b>。同规格价差能到 2 倍，差在纹路、克重、底布与起订量，不在原料本身。</p>
+          <p>按幅宽 1.37 米、条宽 0.13 米估算，一米卷料可并排裁 10 条，单条约用 <b>0.10–0.12 米</b>，含损耗后落在 1.5–3.1 元/条。真正该锁的是<b>样、幅宽、色卡</b>，而不是每米单价。</p>
         </div>
+        <div class="side"><b>单条估算</b><span class="big">1.5–3.1 元</span>按幅宽并裁、含 15% 损耗<br><b>谈价抓手</b>锁色卡与批次色差，议幅宽利用率</div>
       </div>
-
-      <div class="prod">
-        <div class="ph"><span class="n">P3</span><h3>燃燃炫腹草本贴</h3><span class="lv">贴剂类 · 3 贴 + 3 颗噗噗丸</span></div>
-        <div class="pb">
-          <div class="tags">
-            <span class="hot">艾叶</span><span class="hot">白术 / 黄芪</span><span>决明子</span><span>泽泻 / 茯苓</span>
-            <span>干姜 / 荷叶 / 栀子</span><span>咖啡因</span><span>水刺无纺布</span><span>医用压敏胶</span>
-          </div>
-          <table class="mini">
-            <thead><tr><th>材料</th><th>规格 · 用量</th><th>占物料成本</th></tr></thead>
-            <tbody>
-              <tr><td>中药材（9 味膏贴组分）</td><td>0.3–1.5 g / 贴</td><td class="mono">约 24%</td></tr>
-              <tr><td>水刺无纺布基材</td><td>0.02–0.05 m² / 贴</td><td class="mono">约 14%</td></tr>
-              <tr><td>医用压敏胶</td><td>0.5–1 g / 贴</td><td class="mono">约 18%</td></tr>
-              <tr><td>离型膜 / PU 背衬</td><td>1 套</td><td class="mono">约 12%</td></tr>
-              <tr><td>铝箔袋 + 外盒</td><td>1 套</td><td class="mono">约 26%</td></tr>
-              <tr><td>噗噗丸（艾草/桂圆/花椒）</td><td>3 颗 / 盒</td><td class="mono">约 6%</td></tr>
-            </tbody>
-          </table>
-          <div class="bar">
-            <i style="width:24%;background:#2b6a51"></i><i style="width:14%;background:#9c5628"></i>
-            <i style="width:18%;background:#b8860b"></i><i style="width:12%;background:#8a9aa6"></i>
-            <i style="width:26%;background:#c9c2b4"></i><i style="width:6%;background:#3f6b8f"></i>
-          </div>
-          <div class="barlist"><span><b>■</b> 药材</span><span><b>■</b> 无纺布</span><span><b>■</b> 压敏胶</span><span><b>■</b> 膜材</span><span><b>■</b> 包材</span><span><b>■</b> 噗噗丸</span></div>
-          <div class="pdnote">盯什么：药材单价高但<b>按克计</b>，单贴药材成本不足 0.15 元；真正的成本大头是铝箔袋与外盒（26%），受铝价与纸价牵动。</div>
+      <div class="tier">
+        <div class="lv"><b><em>03 / CELL</em>电池</b><span>2500mAh 聚合物软包</span></div>
+        <div class="body">
+          <p>2500mAh 软包现货 <b>7–14 元/只</b>（20–200 只起），差异来自保护板、连接器、循环次数与认证。钴酸锂消费电芯指数是 <b>8.00 元/Ah</b>，按 2.5Ah 折算约 20 元/只。</p>
+          <p>两个数字差一倍以上，说明<b>电芯指数是电芯厂出厂口径，现货是小批量贸易口径</b>，不能混用，更不能拿指数直接推单条成本。单条真实成本要按实际 BOM、订单量与认证要求单独核。</p>
         </div>
+        <div class="side"><b>单条估算</b><span class="big">7–14 元</span>贸易口径；量产需重核<br><b>谈价抓手</b>锁循环次数与认证，不锁单价</div>
       </div>
-
-      <div class="prod">
-        <div class="ph"><span class="n">P4</span><h3>玻尿酸精华凝露</h3><span class="lv">100 g · 腰带专用</span></div>
-        <div class="pb">
-          <div class="tags">
-            <span class="hot">透明质酸钠</span><span>甘油</span><span>丁二醇</span><span>卡波姆</span>
-            <span>软管 + 金盖</span><span>外盒</span>
-          </div>
-          <table class="mini">
-            <thead><tr><th>材料</th><th>规格 · 用量</th><th>占物料成本</th></tr></thead>
-            <tbody>
-              <tr><td>HA / 甘油 / 丁二醇 / 卡波姆</td><td>料体 100 g</td><td class="mono">约 26%</td></tr>
-              <tr><td>软管 + 金盖 + 封口</td><td>1 套 · 100 g</td><td class="mono">约 40%</td></tr>
-              <tr><td>外盒</td><td>1 只</td><td class="mono">约 20%</td></tr>
-              <tr><td>灌装与检测辅料</td><td>—</td><td class="mono">约 14%</td></tr>
-            </tbody>
-          </table>
-          <div class="bar">
-            <i style="width:26%;background:#2b6a51"></i><i style="width:40%;background:#8a9aa6"></i>
-            <i style="width:20%;background:#c9c2b4"></i><i style="width:14%;background:#dcd5c7"></i>
-          </div>
-          <div class="barlist"><span><b>■</b> 料体</span><span><b>■</b> 软管</span><span><b>■</b> 外盒</span><span><b>■</b> 灌装</span></div>
-          <div class="pdnote">盯什么：<b>包材占六成</b>，料体只占四分之一。HA 与卡波姆价格平稳，年锁即可；软管金盖的镀层工艺是议价重点。</div>
-        </div>
-      </div>
-
-      <div class="prod">
-        <div class="ph"><span class="n">P5</span><h3>紧致喷雾</h3><span class="lv">护肤类 · 20 种组分</span></div>
-        <div class="pb">
-          <div class="tags">
-            <span class="hot">甘油 / 双甘油</span><span>海藻糖</span><span>芦荟叶汁</span><span>乳酸杆菌发酵产物</span>
-            <span>透明质酸钠</span><span>Ectoin</span><span>咖啡因</span><span>铁皮石斛提取物</span>
-          </div>
-          <table class="mini">
-            <thead><tr><th>材料</th><th>规格 · 用量</th><th>占物料成本</th></tr></thead>
-            <tbody>
-              <tr><td>保湿体系（甘油/双甘油/海藻糖/丁二醇）</td><td>主体占比</td><td class="mono">约 18%</td></tr>
-              <tr><td>活性物（HA/Ectoin/石斛/蓝耳草）</td><td>微量 ≤0.1%</td><td class="mono">约 12%</td></tr>
-              <tr><td>喷雾瓶 + 泵头</td><td>1 套</td><td class="mono">约 38%</td></tr>
-              <tr><td>外盒 + 灌装辅料</td><td>1 套</td><td class="mono">约 32%</td></tr>
-            </tbody>
-          </table>
-          <div class="bar">
-            <i style="width:18%;background:#2b6a51"></i><i style="width:12%;background:#3f6b8f"></i>
-            <i style="width:38%;background:#8a9aa6"></i><i style="width:32%;background:#c9c2b4"></i>
-          </div>
-          <div class="barlist"><span><b>■</b> 保湿体系</span><span><b>■</b> 活性物</span><span><b>■</b> 瓶泵</span><span><b>■</b> 外盒</span></div>
-          <div class="pdnote">盯什么：进口甘油与丁二醇随汇率走；<b>细雾泵头价差可达 1 倍</b>，是单件成本的主要变量，活性物反而占比有限。</div>
-        </div>
-      </div>
-
-      <div class="prod">
-        <div class="ph"><span class="n">P6</span><h3>DNA 钠胜肽次抛精华</h3><span class="lv">护肤类 · 次抛</span></div>
-        <div class="pb">
-          <div class="tags">
-            <span class="hot">四重胜肽</span><span class="hot">DNA 钠</span><span>水解胶原</span>
-            <span>BFS 次抛瓶</span><span>外盒</span>
-          </div>
-          <table class="mini">
-            <thead><tr><th>材料</th><th>规格 · 用量</th><th>占物料成本</th></tr></thead>
-            <tbody>
-              <tr><td>活性物（四重胜肽 / DNA 钠 / 胶原）</td><td>1–1.5 mL</td><td class="mono">约 34%</td></tr>
-              <tr><td>BFS 次抛瓶</td><td>1 只</td><td class="mono">约 30%</td></tr>
-              <tr><td>外盒 + 说明书</td><td>1 套</td><td class="mono">约 24%</td></tr>
-              <tr><td>灌装与灭菌</td><td>—</td><td class="mono">约 12%</td></tr>
-            </tbody>
-          </table>
-          <div class="bar">
-            <i style="width:34%;background:#2b6a51"></i><i style="width:30%;background:#8a9aa6"></i>
-            <i style="width:24%;background:#c9c2b4"></i><i style="width:12%;background:#dcd5c7"></i>
-          </div>
-          <div class="barlist"><span><b>■</b> 活性物</span><span><b>■</b> 次抛瓶</span><span><b>■</b> 外盒</span><span><b>■</b> 灌装</span></div>
-          <div class="pdnote">盯什么：这是唯一<b>活性物占比超过包材</b>的品类，胜肽与 DNA 钠的报价直接决定毛利；次抛瓶靠起订量换价，10 万只与 100 万只差 20% 以上。</div>
-        </div>
-      </div>
-
-      <div class="prod">
-        <div class="ph"><span class="n">P7</span><h3>水光嘟嘟唇小蜜笔</h3><span class="lv">彩护一体 · 630 nm 红光</span></div>
-        <div class="pb">
-          <div class="tags">
-            <span class="hot">EMS 微电流模组</span><span>630 nm 红光</span><span>精华导头一体</span>
-            <span>笔杆结构件</span><span>小容量电芯</span><span>唇部料体</span>
-          </div>
-          <table class="mini">
-            <thead><tr><th>材料</th><th>规格 · 用量</th><th>占物料成本</th></tr></thead>
-            <tbody>
-              <tr><td>笔杆结构件（ABS/铝件）</td><td>1 套</td><td class="mono">约 22%</td></tr>
-              <tr><td>导头 / 电极</td><td>1 套 · 金属</td><td class="mono">约 14%</td></tr>
-              <tr><td>PCBA + 小容量电芯</td><td>1 套</td><td class="mono">约 28%</td></tr>
-              <tr><td>唇部料体</td><td>2–3 mL</td><td class="mono">约 16%</td></tr>
-              <tr><td>包装</td><td>1 套</td><td class="mono">约 20%</td></tr>
-            </tbody>
-          </table>
-          <div class="bar">
-            <i style="width:22%;background:#9c5628"></i><i style="width:14%;background:#8a9aa6"></i>
-            <i style="width:28%;background:#2a4a6d"></i><i style="width:16%;background:#2b6a51"></i>
-            <i style="width:20%;background:#c9c2b4"></i>
-          </div>
-          <div class="barlist"><span><b>■</b> 结构</span><span><b>■</b> 导头</span><span><b>■</b> 电子</span><span><b>■</b> 料体</span><span><b>■</b> 包装</span></div>
-          <div class="pdnote">盯什么：<b>笔杆越小，电子件占比越高</b>。EMS 模组与 630 nm 红光模组是成本核心，可复用 V脸仪的灯珠与驱动方案摊薄采购价。</div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- ===== 04 价格传导测算 ===== -->
+  <!-- ===== 04 ===== -->
   <section id="s4">
     <div class="sechead">
       <span class="no">04</span>
-      <h2 class="serif">价格传导测算：涨跌到底值多少钱</h2>
+      <h2 class="serif">从吨价到单件：成本传导</h2>
       <span class="en">Cost Pass-through</span>
     </div>
-    <p class="lead">把行情百分比换算成「每一台 / 每一贴」的绝对金额，是判断该不该谈的唯一标准。同一份行情表里，影响差出三个数量级。</p>
-
-    <div class="tablewrap" style="overflow-x:auto">
-      <table class="imp">
-        <thead>
-          <tr>
-            <th style="width:196px">物料</th>
-            <th style="width:118px">单品用量</th>
-            <th style="width:118px">变动情景</th>
-            <th style="width:118px">对单品成本影响</th>
-            <th>判读</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>电解铜 1#</b></td>
-            <td>约 3 g / 台</td>
-            <td>当前 +1.87%</td>
-            <td class="num">+0.005 元/台</td>
-            <td>可忽略。真要用，是拿去挡回「铜价上涨」的调价函</td>
-          </tr>
-          <tr>
-            <td><b>涤纶短纤</b></td>
-            <td>约 1.5 g / 贴</td>
-            <td>同比 +35.4%</td>
-            <td class="num">+0.009 元/贴</td>
-            <td>可忽略。压的是无纺布厂的报价态度，不是我们的成本</td>
-          </tr>
-          <tr>
-            <td><b>白卡纸（彩盒）</b></td>
-            <td>约 35 g / 套</td>
-            <td>假设 +5%</td>
-            <td class="num">+0.010 元/套</td>
-            <td>可忽略。彩盒成本由工艺（烫金/UV）决定，不由纸价</td>
-          </tr>
-          <tr>
-            <td><b>中药材（9 味）</b></td>
-            <td>约 0.8 g / 贴</td>
-            <td>白术 −38.5%</td>
-            <td class="num neg">−0.03 元/贴</td>
-            <td>金额可忽略，但可用来升级用料等级，做差异化</td>
-          </tr>
-          <tr class="key">
-            <td><b>LED 灯珠（36 颗）</b></td>
-            <td>36 颗 / 条</td>
-            <td>单颗 ±0.10 元</td>
-            <td class="num">±3.60 元/条</td>
-            <td><span class="tagx tagx-crit">决定性</span>。等于铜价影响的 700 倍，谈判第一优先</td>
-          </tr>
-          <tr class="key">
-            <td><b>电芯 2500 mAh</b></td>
-            <td>1 只 / 条</td>
-            <td>−10%</td>
-            <td class="num neg">−0.74 元/条</td>
-            <td><span class="tagx tagx-imp">重要</span>。传导滞后 1–2 个月，现在锁价锁的是两个月后的成本</td>
-          </tr>
-          <tr>
-            <td><b>ABS 主机壳 + PU 面层</b></td>
-            <td>1 套 / 条</td>
-            <td>原料 +10%</td>
-            <td class="num">约 +0.9 元/条</td>
-            <td>中等。但注塑加工费通常是材料费的 1.5–2 倍，谈加工费收益更大</td>
-          </tr>
-          <tr>
-            <td><b>304 不锈钢电极</b></td>
-            <td>6 片 / 台</td>
-            <td>材料 +10%</td>
-            <td class="num">+0.03 元/台</td>
-            <td>材料可忽略；<b>冲压加工费占该项 85% 以上</b>，这才是议价对象</td>
-          </tr>
-          <tr>
-            <td><b>全透硅胶套</b></td>
-            <td>2 件 / 台</td>
-            <td>DMC +10%</td>
-            <td class="num">约 +0.2 元/台</td>
-            <td>中等。液态硅胶成型良率比料价更影响单价</td>
-          </tr>
-          <tr class="key">
-            <td><b>包材（软管 / 瓶 / BFS）</b></td>
-            <td>1 套 / 支</td>
-            <td>包材 +10%</td>
-            <td class="num">本线成本 +4%–7%</td>
-            <td><span class="tagx tagx-crit">决定性</span>。凝胶 60%、喷雾 70%、次抛 54% 的物料成本在包材上</td>
-          </tr>
-          <tr class="key">
-            <td><b>胜肽 / DNA 钠</b></td>
-            <td>微量 / 支</td>
-            <td>原料 +10%</td>
-            <td class="num">本线成本 +3.4%</td>
-            <td><span class="tagx tagx-imp">重要</span>。次抛是唯一活性物占比超包材的品类，报价直接决定毛利</td>
-          </tr>
-          <tr>
-            <td><b>PCB / 电阻 / 电容</b></td>
-            <td>2 片 + 约 60 只</td>
-            <td>被动元件 +10%</td>
-            <td class="num">约 +0.05 元/台</td>
-            <td>可忽略。被动元件处长期低位，缺料风险大于价格风险</td>
-          </tr>
-          <tr>
-            <td><b>主控芯片 / 存储</b></td>
-            <td>1–2 颗 / 台</td>
-            <td>±10%</td>
-            <td class="num">±0.15–0.35 元/台</td>
-            <td>中等。国产替代充分，是少数可以「换料降价」的电子件</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="analysis">
-      <div class="acard">
-        <span class="big">700×</span>
-        <h4>灯珠与铜的差距，就是「盯大宗」这件事的全部问题</h4>
-        <p>一条腰带 36 颗灯珠，单颗差 0.1 元就是 3.6 元；而铜价涨 1.87% 对一台 V脸仪的影响是 0.005 元。<b>把采购精力平均分配给 56 项物料，是最大的浪费</b>——前三项（灯珠、包材、电芯）已经覆盖了 60% 以上的可控成本。</p>
-      </div>
-      <div class="acard">
-        <span class="big">1–2 月</span>
-        <h4>传导有滞后，采购窗口不等于行情发布日</h4>
-        <p>锂价 → 电芯报价约滞后 1–2 个月；纸浆 → 彩盒约 1 个月；中药材 → 配方成本几乎即时。<b>碳酸锂 11 月已跌 8.1%，电芯报价要到 12 月底至 1 月才反映</b>，所以现在谈的是两个月后的价格，不是今天。</p>
-      </div>
-      <div class="acard">
-        <span class="big">54%–70%</span>
-        <h4>护肤三线的成本主线是包材，不是料体</h4>
-        <p>凝胶 60%、喷雾 70%、次抛 54% 的物料成本落在软管、瓶泵、BFS 与彩盒上，而活性物只占 12%–34%。<b>这意味着护肤线的降本要靠包材集中采购与起订量</b>，靠换原料供应商几乎无效。</p>
-      </div>
-      <div class="acard">
-        <span class="big">85%</span>
-        <h4>五金与注塑的加工费，藏在材料价背后</h4>
-        <p>V脸仪 6 片 0.3 mm 不锈钢电极，材料成本合计不足 0.3 元，但冲压、去毛刺、表面处理让它变成 10 元级部件。<b>同理，11 个注塑件的加工费是材料费的 1.5–2 倍。</b>谈「材料行情」谈不动成本，谈「工序单价 + 良率」才行。</p>
-      </div>
-    </div>
-
-    <div class="priority">
-      <div class="ph">按这个顺序谈，同样的时间能省下更多的钱</div>
-      <ol>
-        <li><div class="t">灯珠与电芯<span>腰带单条可谈判空间最大的两项</span></div><span class="m">3.6 元 + 0.7 元 / 条</span></li>
-        <li><div class="t">护肤线包材<span>软管、瓶泵、BFS、彩盒，靠起订量换价</span></div><span class="m">占本线 54%–70%</span></li>
-        <li><div class="t">注塑与冲压加工费<span>工序单价 + 良率，不是材料价</span></div><span class="m">材料费的 1.5–2 倍</span></li>
-        <li><div class="t">活性物<span>胜肽、DNA 钠，次抛毛利的关键</span></div><span class="m">占次抛 34%</span></li>
-        <li><div class="t">芯片与被动元件<span>国产替代与合并采购</span></div><span class="m">±0.15–0.35 元 / 台</span></li>
-        <li><div class="t">大宗原料（铜/塑料/涤纶）<span>只看位置，不做日常跟踪</span></div><span class="m">＜0.05 元 / 件</span></li>
-      </ol>
-    </div>
+    <table class="imp">
+      <thead>
+        <tr>
+          <th style="width:130px">物料</th>
+          <th style="width:150px">单件用量（估）</th>
+          <th style="width:130px">单价换算</th>
+          <th style="width:120px">对成本影响</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="key">
+          <td><b>电解铜</b></td>
+          <td>发热片铜箔 3–6 g<br>（含蚀刻损耗）</td>
+          <td class="num">96.8 元/kg</td>
+          <td class="num">1.0–3.0 元/条</td>
+          <td>月内铜价 −11.9%，单条对应省 <span class="neg">0.1–0.35 元</span>。铜的影响集中在发热片，是三条产品线里唯一对铜敏感的环节。</td>
+        </tr>
+        <tr>
+          <td><b>ABS</b></td>
+          <td>外壳 80–120 g</td>
+          <td class="num">11.53 元/kg</td>
+          <td class="num">0.9–1.4 元/条</td>
+          <td>同比 +34.5%，单条比去年同期多 <span class="pos">0.2–0.4 元</span>；月内在跌，但还没回到去年水平。</td>
+        </tr>
+        <tr>
+          <td><b>PU 革</b></td>
+          <td>0.10–0.12 米</td>
+          <td class="num">13–27 元/米</td>
+          <td class="num">1.5–3.1 元/条</td>
+          <td>波动主要来自纹路与起订量，与大宗行情关联弱；换纹路比换供应商更能省钱。</td>
+        </tr>
+        <tr>
+          <td><b>电池</b></td>
+          <td>1 只 2500mAh</td>
+          <td class="num">7–14 元/只</td>
+          <td class="num">7–14 元/条</td>
+          <td>三大件里最大单项，也是报价口径最乱的一项；必须按同一口径比价。</td>
+        </tr>
+        <tr>
+          <td><b>LED 灯珠</b></td>
+          <td>20–32 颗</td>
+          <td class="num">0.03–0.09 元/颗</td>
+          <td class="num">0.6–2.9 元/条</td>
+          <td>单价低但颗数多，金额不小；真正的风险是波长一致性与批次色差，不是涨跌。</td>
+        </tr>
+        <tr>
+          <td><b>MLCC</b></td>
+          <td>20–40 颗</td>
+          <td class="num">3–20 元/千只</td>
+          <td class="num">0.06–0.8 元/台</td>
+          <td>涨 30–50% 只多几毛，但<b>可能拿不到货</b>，缺料停线的代价远高于料价。</td>
+        </tr>
+        <tr>
+          <td><b>白卡纸</b></td>
+          <td>彩盒 40–60 g</td>
+          <td class="num">3.74 元/kg</td>
+          <td class="num">0.15–0.22 元/个</td>
+          <td>12 月提涨 100 元/吨，折算到单个约 +0.005 元；金额极小，但会连带触发包材厂整体调价。</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
-  <!-- ===== 05 趋势 ===== -->
+  <!-- ===== 05 ===== -->
   <section id="s5">
     <div class="sechead">
       <span class="no">05</span>
-      <h2 class="serif">趋势与位置</h2>
-      <span class="en">Trend &amp; Position</span>
+      <h2 class="serif">走势与分析</h2>
+      <span class="en">Trend &amp; Reading</span>
     </div>
-    <p class="lead">价格本身不构成判断，位置才构成判断。左图看碳酸锂的下行斜率，右图看同比涨跌的真实分布——涨的和跌的落在完全不同的产品线上。</p>
-
-    <div class="chartgrid">
-      <div class="chartbox">
-        <h3>电池级碳酸锂 · 近 30 日</h3>
-        <div class="sub">元/吨 ｜ 月初 93,000 → 11/30 85,500，累计 −8.1%，跌破一年低点</div>
-        <svg class="spark" viewBox="0 0 560 150" preserveAspectRatio="none" aria-label="碳酸锂价格走势">
-          <defs>
-            <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#9c5628" stop-opacity=".22"></stop>
-              <stop offset="100%" stop-color="#9c5628" stop-opacity="0"></stop>
-            </linearGradient>
-          </defs>
-          <line class="gl" x1="0" y1="20" x2="560" y2="20"></line>
-          <line class="gl" x1="0" y1="70" x2="560" y2="70"></line>
-          <line class="gl" x1="0" y1="120" x2="560" y2="120"></line>
-          <text x="2" y="15">94,000</text>
-          <text x="2" y="65">89,500</text>
-          <text x="2" y="115">85,000</text>
-          <path class="ar" d="M30,28 L110,46 L150,34 L220,35 L270,40 L320,52 L390,68 L470,82 L530,81 L530,150 L30,150 Z"></path>
-          <polyline class="ln" points="30,28 110,46 150,34 220,35 270,40 320,52 390,68 470,82 530,81"></polyline>
-          <circle class="pt" cx="30" cy="28" r="3.5"></circle>
-          <circle class="pt" cx="470" cy="82" r="3.5"></circle>
-          <circle class="pt" cx="530" cy="81" r="3.5"></circle>
-          <text x="468" y="98">85,000</text>
-          <text x="502" y="75">85,500</text>
-          <text x="22" y="145">11/01</text>
-          <text x="300" y="145">11/19</text>
-          <text x="510" y="145">11/30</text>
-        </svg>
-        <div class="pdnote" style="margin-top:10px">判读：单边下行、无反弹。<b>此时谈量优于谈价</b>，长协宜按月均价挂钩，保留继续下行的收益。</div>
+    <div class="analysis">
+      <div class="acard">
+        <h4>金属：铜在跌，锂在磨底</h4>
+        <p>铜 11 月从 109,889 跌到 96,825 元/吨，单月 <b>−11.9%</b>，跌得顺、幅度也够。<b>但 96,825 仍不是便宜价</b>，属于高位回落。304 在 13,900–14,800 之间横了两周，没有方向。锂在 8 万附近反复，反弹要等供给端真减产，短期不具备大涨基础。</p>
       </div>
-
-      <div class="chartbox">
-        <h3>同比涨跌 · 有公开同比口径的品种</h3>
-        <div class="sub">%（同比去年同期，2026-11-30）</div>
-        <div class="hbars">
-          <div class="hbar"><span class="lb">涤纶短纤</span><span class="track"><i style="left:70%;width:30%;background:#ad372c"></i></span><span class="vv" style="color:#ad372c">+35.4</span></div>
-          <div class="hbar"><span class="lb">涤纶 POY</span><span class="track"><i style="left:71%;width:29%;background:#ad372c"></i></span><span class="vv" style="color:#ad372c">+28.8</span></div>
-          <div class="hbar"><span class="lb">红花</span><span class="track"><i style="left:47%;width:3%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−5.3</span></div>
-          <div class="hbar"><span class="lb">艾叶</span><span class="track"><i style="left:39%;width:11%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−10.5</span></div>
-          <div class="hbar"><span class="lb">当归</span><span class="track"><i style="left:12%;width:38%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−37.7</span></div>
-          <div class="hbar"><span class="lb">白术</span><span class="track"><i style="left:12%;width:38%;background:#2b6a51"></i></span><span class="vv" style="color:#2b6a51">−38.5</span></div>
-        </div>
-        <div class="pdnote" style="margin-top:16px">判读：涨在<b>纺织链</b>（草本贴基材、面膜布、覆膜），跌在<b>中药材</b>（草本贴配方）。同一条产品线上，包材在涨、药材在跌，净影响需按用量加权后才是结论。</div>
+      <div class="acard">
+        <h4>塑料与纤维：同比高位，环比在松</h4>
+        <p>ABS <b>+34.5%</b>、涤纶短纤 <b>+36.5%</b>、LLDPE <b>+36.0%</b>、PET <b>+45.1%</b>，四条线同时指向单体与能源。月内确实在回调（ABS −10.3%），但那是从高位往下走，<b>不是低位</b>。这一档要按「高位随用随采」处理，不要按「低位囤货」处理。</p>
       </div>
+      <div class="acard">
+        <h4>电子件：不是价格问题，是供给问题</h4>
+        <p>MLCC 年内三轮调价，交期最长 <b>52 周</b>；电阻被白银（一年近两倍）推着走，厚膜 0402–1206 累计 +15% 至 +20%；存储 DRAM 合约 Q1 环比 <b>+93% 至 +98%</b>、Q2 +58% 至 +63%，DDR5 16GB 现货一年最高 +627%。这一档的正确动作是<b>锁料号、锁交期、备替代</b>，不是等降价。</p>
+      </div>
+      <div class="acard">
+        <h4>纸与硅胶：一年低位，但方向不同</h4>
+        <p>白卡 3,736.67 元/吨是生意社一年区间最低点，可玖龙、联盛、亚太森博已通知 12 月起白卡 <b>+100 元/吨</b>、牛卡瓦楞 +50 元/吨。硅胶 DMC 13,300 元/吨、月内 −8.9%，还在弱势。<b>纸要抢在函落地前锁量，硅胶可以慢慢谈年框。</b></p>
+      </div>
+    </div>
+    <div class="verdict">
+      <span class="lb">总 判 断</span>
+      <p>这一期的成本压力顺序是 <b>电子件 &gt; 塑料与纤维 &gt; 纸与硅胶 &gt; 金属</b>。金属在给我们让价空间，电子件在吃掉交付确定性；把谈判精力按这个顺序分配，比逐项砍价更有效。</p>
     </div>
   </section>
 
@@ -1533,99 +663,55 @@ table.imp tr.key .num{color:var(--red);font-size:14.5px}
   <section id="s6">
     <div class="sechead">
       <span class="no">06</span>
-      <h2 class="serif">价格变动周期与跟踪节奏</h2>
-      <span class="en">Price Cycle</span>
+      <h2 class="serif">跟踪节奏</h2>
+      <span class="en">Cadence</span>
     </div>
-    <p class="lead">不同物料的真实变动周期差别很大：铜一天能动 2%，中药材一个月不动，电芯指数一个月更新一次。按各自的周期看，才不会被噪音带偏。</p>
-
     <div class="tiers">
       <div class="tier">
-        <div class="lv"><b><em>L1</em>日变</b><span>每日有基准价</span></div>
+        <div class="lv"><b><em>DAILY</em>日频</b><span>只在异常波动时提示</span></div>
         <div class="body">
-          <h4>铜、碳酸锂、ABS、有机硅 DMC、硅胶生胶、涤纶短纤、甘油、304 不锈钢</h4>
-          <p>这 8 项在生意社、SMM、国家统计局有日频基准价，日内波动可达 1%–2%。<b>但日线只用来判断「位置」和「触发」</b>：日涨跌超 ±2%、或突破 30 日上下沿时，才需要动作；其余时间看周线即可。</p>
+          <p>铜（SMM / 长江现货）、碳酸锂期货。这两项每天都有公开价，但没必要天天看，<b>单日波动超过 3% 才提示</b>，否则一个月只看结论。</p>
         </div>
-        <div class="side"><b>对哪条线有用</b><span>铜 → V脸仪 FPC/连接器；碳酸锂 → 两条电池线；DMC/生胶 → 全透硅胶套；涤纶 → 草本贴基材。</span></div>
+        <div class="side"><b>取数</b>每交易日 11:30 前后</div>
       </div>
-
       <div class="tier">
-        <div class="lv"><b><em>L2</em>周变</b><span>每周一取价</span></div>
+        <div class="lv"><b><em>WEEKLY</em>周频</b><span>每周一固定取价</span></div>
         <div class="body">
-          <h4>中药材、LED 灯珠、水刺无纺布、PU 革、纸品、包材挂牌价</h4>
-          <p>中药材在产地市场以周为单位成交，日报噪音大；灯珠、无纺布、皮革、纸品的批发挂牌价一周甚至一月才调一次。<b>这一层是采购比价的主战场</b>，也是这份看板里条目最多的部分。</p>
+          <p>ABS、PC、304 不锈钢、白卡纸、有机硅 DMC、涤纶短纤。这六项用生意社基准价，同源同口径，<b>适合做同比与月内两条曲线</b>。</p>
         </div>
-        <div class="side"><b>对哪条线有用</b><span>中药材 → 草本贴；灯珠 → 腰带与 V脸仪；无纺布 → 草本贴；PU 革 → 腰带面层；纸品 → 彩盒与外箱。</span></div>
+        <div class="side"><b>取数</b>周一 09:00 前</div>
       </div>
-
       <div class="tier">
-        <div class="lv"><b><em>L3</em>月变</b><span>每月初更新</span></div>
+        <div class="lv"><b><em>MONTHLY</em>月频</b><span>平台挂牌 + 供应商月度报价</span></div>
         <div class="body">
-          <h4>电芯价格指数、透明质酸、卡波姆、胜肽、外协 PCBA 与加工费</h4>
-          <p>TrendForce 的电芯价格本身就是月更；HA、卡波姆、胜肽以季度合同价为主；PCBA 与注塑/冲压加工费跟人工与稼动率相关。<b>这一层决定毛利，却最容易被「实时行情」忽略。</b></p>
+          <p>PU 革、LED 灯珠、魔术贴、硅胶混炼胶、导电硅胶、PCB。这几项没有统一指数，<b>同一规格至少取三家报价</b>，取中位数入表。</p>
         </div>
-        <div class="side"><b>对哪条线有用</b><span>电芯 → 腰带与 V脸仪；HA/卡波姆/胜肽 → 精华、凝胶、次抛；加工费 → 全部硬件。</span></div>
+        <div class="side"><b>取数</b>每月首个工作周</div>
       </div>
-
       <div class="tier">
-        <div class="lv"><b><em>L4</em>事件</b><span>触发式</span></div>
+        <div class="lv"><b><em>QUARTERLY</em>季频</b><span>原厂合约价与交期</span></div>
         <div class="body">
-          <h4>供应商调价函、汇率破位、限电与环保督查、芯片缺货</h4>
-          <p>进口甘油、丁二醇、PC 与芯片按美元结算，人民币单日波动 0.5% 即影响采购成本；限电、环保督查会直接改变硅胶、皮革、电镀的交付周期。<b>这类事件比趋势更需要即时掌握。</b></p>
+          <p>贴片电阻、MLCC、存储。价格看原厂调价函，<b>更要看交期</b>：交期比价格更早反映供给紧张。同步维护一份可替代料号清单。</p>
         </div>
-        <div class="side"><b>对哪条线有用</b><span>汇率 → 凝胶、喷雾、次抛、V脸仪；限电/环保 → 硅胶件、电镀件、皮革。</span></div>
+        <div class="side"><b>取数</b>季度首月，随代理报价更新</div>
       </div>
     </div>
-
-    <div class="notebox" style="margin-top:26px">
-      <b>结论｜</b>真正需要「每天知道」的只有铜和碳酸锂——它们是电子件与电池的先行指标。中药材、灯珠、包材看周线足够；电芯与加工费看月线。<b>把日线用在 8 个大宗项上，把周线用在议价项上，效率最高。</b>
-    </div>
-
-    <table class="thr">
-      <thead>
-        <tr><th style="width:200px">观察项</th><th style="width:132px">当前</th><th style="width:158px">关注阈值</th><th>含义</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><b>电解铜 1#</b></td><td class="mono">96,300 元/吨</td><td class="mono">＞ 100,000</td><td>准备数据回应含铜件调价函（实际影响 &lt;0.03 元/台）</td></tr>
-        <tr><td><b>碳酸锂（电池级）</b></td><td class="mono">85,500 元/吨</td><td class="mono">＜ 80,000</td><td>电芯长协可锁定，腰带与 V脸仪同时受益</td></tr>
-        <tr><td><b>涤纶短纤</b></td><td class="mono">8,523 元/吨</td><td class="mono">＞ 9,500</td><td>草本贴基材与面膜布改季度锁价，或调整克重</td></tr>
-        <tr><td><b>304 不锈钢</b></td><td class="mono">14,000 元/吨</td><td class="mono">＞ 15,500</td><td>6 片电极改冲压排版或换 0.25 mm 料</td></tr>
-        <tr><td><b>有机硅 DMC</b></td><td class="mono">13,300 元/吨</td><td class="mono">＞ 15,000</td><td>全透硅胶套锁 6 个月价，避免单边上涨</td></tr>
-        <tr><td><b>中药材综合</b></td><td class="mono">低位</td><td class="mono">白术 ＞ 12</td><td>草本贴配方成本回升前完成备货或改配方</td></tr>
-        <tr><td><b>白卡纸</b></td><td class="mono">预估 5,200–6,500</td><td class="mono">＞ 7,000</td><td>彩盒与说明书改版前重算包装成本</td></tr>
-      </tbody>
-    </table>
   </section>
 
   <div class="endnote">
-    <div class="enrow"><b>价格口径</b>「公开基准价」取自生意社、SMM、TrendForce、中药材天地网等公开指数，可追溯；标「待询价 · 预估 X」的为按当前市场行情推算的量级区间，用于判断成本占比与议价空间，不构成采购依据，需以供应商报价替换。所有价格为含税参考价，不含运费、账期与牌号溢价。</div>
-    <div class="enrow"><b>看板口径</b>人民币含税参考价 / 主产地 / 起订量 / 厂商类型 / 数据状态。带「价格位置」的可判断是不是锁价窗口；「待询价 · 预估」为量级推算，供成本结构判断，需以报价替换。价格位置＝现价在近 30 日或近一年区间中的相对高低；预估＝量级推算，非报价。</div>
+    <div class="enrow"><b>价格口径</b>公开基准价取自 SMM、生意社、TrendForce、广期所与主流 B2B 平台挂牌价，逐项标注取价日，可追溯；标注为区间的为现货报价带，不是成交价。所有价格为含税参考价，不含运费、账期与牌号溢价。原厂调价幅度为公告口径，不代表实际采购价。</div>
+    <div class="enrow"><b>看板口径</b>金属与塑料按吨/公斤报价折算，电子件按颗/只报价；单台、单条成本为按典型用量推算的量级区间，用于判断成本占比与议价空间，需以供应商报价替换。「价格位置」以该品种一年区间为参照，不以单日涨跌定性。</div>
   </div>
+
   <footer>
     <div class="footmeta">
-      <span>原材料实时价格分析 · 第 01 期 · 2026-11-30</span>
-      <span>数据来源：生意社 / SMM / TrendForce / 中药材天地网 / 康美中药网 / 1688 批发价 / 供应商报价</span>
-      <span>内部资料</span>
+      <span>数据基准日 2026-11-30</span>
+      <span>覆盖 7 条产品线 / 16 项核心参数</span>
+      <span>VD FIT产品团队</span>
     </div>
     <div class="footslogan">Where Beauty Flows Freely · VD FIT产品团队</div>
   </footer>
 </div>
 
-<script>
-(function(){
-  var btns = document.querySelectorAll('#filters button');
-  var rows = document.querySelectorAll('#board tbody tr');
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      btns.forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      var cat = b.getAttribute('data-cat');
-      rows.forEach(function(r){
-        var rc = r.getAttribute('data-cat');
-        r.style.display = (cat === 'all' || rc === cat) ? '' : 'none';
-      });
-    });
-  });
-})();
-</script>
 </body>
 </html>
